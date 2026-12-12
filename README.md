@@ -42,6 +42,26 @@ ChatInput → Prompt Template (aturan + data) → Agent (Gemini) → ChatOutput
 3. Tiga status saja: `LAYAK`, `BELUM LAYAK`, `PERLU CEK`.
 4. Jika tidak ada skor ≥ 60 → `BELUM ADA YANG COCOK` + saran peningkatan.
 
+## Hasil evaluasi (12 Des 2026)
+
+| Metrik | Hasil |
+|---|---|
+| Respons berhasil | 10/10 |
+| Jawaban menyertakan URL sumber | 10/10 |
+| Pelanggaran syarat angka | 0 |
+| Data di luar dataset | 0 |
+| Rekomendasi ≤ 3 | 10/10 |
+
+Detail kasus: `docs/EVALUATION-PLAN.md`, hasil mentah: `docs/eval-results.json`.
+
+## Mode percakapan
+
+| Mode | Contoh permintaan |
+|---|---|
+| Cocokkan (default) | "IPK 3.4, semester 4, IELTS 6.0 — beasiswa apa yang cocok?" |
+| What-if | "Kalau IPK saya 3.6, berapa beasiswa yang terbuka?" |
+| Rencana 90 hari | "Apa yang harus saya kejar agar bisa LPDP?" |
+
 ## Struktur repo
 
 ```
