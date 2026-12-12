@@ -36,13 +36,17 @@ Tidak ada dependency selain `requests` (sudah ada di venv Langflow).
 
 ## Perintah
 
+Menu perintah otomatis muncul saat pengguna mengetik `/` di chat (didaftarkan lewat `setMyCommands` saat bot start).
+
 | Perintah | Fungsi |
 |---|---|
-| teks biasa | Kirim profil → rekomendasi |
+| `/start` | Mulai bot, tampilkan panduan |
+| `/bantuan` | Daftar semua perintah + penjelasannya |
 | `/ingatkan <nama>` | Pengingat otomatis H-7 dan H-1 |
 | `/daftar` | Lihat pengingat aktif |
 | `/batal <nama>` | Hapus pengingat |
-| `/bantuan` | Panduan |
+
+Perintah tak dikenal dibalas: "Perintah tidak dikenal. Ketik /bantuan untuk daftar perintah."
 
 Pengingat disimpan di `reminders.json` (lokal, tidak di-commit). Pemeriksaan dilakukan setiap loop polling (~30 detik), dan setiap pengingat hanya dikirim sekali per tahap.
 

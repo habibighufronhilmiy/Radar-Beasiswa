@@ -1,4 +1,4 @@
-"""Bot Telegram Beasiswa Radar.
+﻿"""Bot Telegram Beasiswa Radar.
 
 Fitur: pencocokan profil, tanya detail, gap, perbandingan, kalender, simulasi,
 dan pengingat deadline (/ingatkan).
@@ -46,14 +46,39 @@ API = f"https://api.telegram.org/bot{TG}"
 
 HELP = (
     "Beasiswa Radar\n\n"
-    "Kirim profilmu, contoh:\n"
+    "Kirim profilmu untuk mendapat rekomendasi, contoh:\n"
     "IPK 3.40, semester 4, Teknik Informatika, IELTS 6.0\n\n"
-    "Perintah lain:\n"
-    "/ingatkan <nama>  - pengingat H-7 dan H-1\n"
-    "/daftar           - lihat pengingat aktif\n"
-    "/batal <nama>     - hapus pengingat\n"
-    "/bantuan          - bantuan ini"
+    "DAFTAR PERINTAH\n"
+    "/start - mulai bot, tampilkan panduan ini\n"
+    "/bantuan - penjelasan semua perintah\n"
+    "/ingatkan <nama> - pengingat otomatis H-7 dan H-1 sebelum deadline\n"
+    "   contoh: /ingatkan LPDP\n"
+    "/daftar - lihat semua pengingat aktif beserta sisa hari\n"
+    "/batal <nama> - hapus pengingat\n"
+    "   contoh: /batal LPDP\n\n"
+    "Tanpa perintah juga bisa, misalnya:\n"
+    "• \"Apa yang kurang untuk LPDP?\"\n"
+    "• \"Bandingkan LPDP vs Djarum\"\n"
+    "• \"Deadline terdekat?\"\n"
+    "• \"Kalau IPK saya 3.6, gimana?\""
 )
+
+COMMANDS = [
+    {"command": "start", "description": "Mulai bot dan tampilkan panduan"},
+    {"command": "bantuan", "description": "Penjelasan semua perintah"},
+    {"command": "ingatkan", "description": "Pengingat H-7 dan H-1 (contoh: /ingatkan LPDP)"},
+    {"command": "daftar", "description": "Lihat pengingat aktif"},
+    {"command": "batal", "description": "Hapus pengingat (contoh: /batal LPDP)"},
+]
+
+KNOWN = {c["command"] for c in COMMANDS}
+
+
+def register_commands() -> None:
+    try:
+        requests.post(f"{API}/setMyCommands", json={"commands": COMMANDS}, timeout=20)
+    except requests.RequestException as exc:
+        print(f"setMyCommands gagal: {exc}")
 
 _last_seen = {}
 
@@ -197,6 +222,11 @@ def handle(chat_id: int, text: str) -> None:
     if low.startswith("/start") or low.startswith("/bantuan"):
         send(chat_id, HELP)
         return
+    if low.startswith("/"):
+        cmd = low.split()[0][1:].split("@")[0]
+        if cmd not in KNOWN:
+            send(chat_id, "Perintah tidak dikenal. Ketik /bantuan untuk daftar perintah.")
+            return
     if low.startswith("/ingatkan"):
         name = text[len("/ingatkan"):].strip()
         if not name:
@@ -232,6 +262,7 @@ def main() -> None:
     if not me.get("ok"):
         raise SystemExit(f"Token Telegram tidak valid: {me}")
     print(f"Bot aktif: @{me['result']['username']} ({datetime.now():%H:%M:%S})")
+    register_commands()
 
     offset = 0
     while True:
