@@ -49,7 +49,7 @@
  },
  {
   "http": 200,
-  "text": "Profil terbaca: IPK=None, semester=None, IELTS=None, jurusan=-, jenjang=S1.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nPerlu dicek (data profil belum lengkap): Tanoto Foundation TELADAN, Beasiswa LPDP Reguler, Beasiswa Bank Indonesia, Djarum Beasiswa Plus, Beasiswa BCA, Beasiswa Bidikmisi Lanjutan, Beasiswa Kaltim Tuntas, Beasiswa Pertamina Sobat Bumi, Beasiswa Sampoerna, Beasiswa Unggulan Kemendikbud\n\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.\nData prototipe: verifikasi syarat dan deadline pada situs resmi penyelenggara sebelum mendaftar.",
+  "text": "Saya butuh profilmu dulu untuk memberi rekomendasi.\n\nContoh:\nIPK 3.40, semester 4, Teknik Informatika, IELTS 6.0\n\nBisa juga tanya: 'Deadline terdekat?' atau 'Apa yang kurang untuk LPDP?'",
   "n": 7,
   "label": "tanpa data",
   "q": "Cari beasiswa S1 dong",
@@ -57,7 +57,7 @@
  },
  {
   "http": 200,
-  "text": "Profil terbaca: IPK=None, semester=None, IELTS=None, jurusan=-, jenjang=-.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nPerlu dicek (data profil belum lengkap): Tanoto Foundation TELADAN, Beasiswa LPDP Reguler, Beasiswa Bank Indonesia, Djarum Beasiswa Plus, Beasiswa BCA, Beasiswa Bidikmisi Lanjutan, Beasiswa Kaltim Tuntas, Beasiswa Pertamina Sobat Bumi, Beasiswa Sampoerna, Beasiswa Unggulan Kemendikbud\n\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.\nData prototipe: verifikasi syarat dan deadline pada situs resmi penyelenggara sebelum mendaftar.",
+  "text": "Saya butuh profilmu dulu untuk memberi rekomendasi.\n\nContoh:\nIPK 3.40, semester 4, Teknik Informatika, IELTS 6.0\n\nBisa juga tanya: 'Deadline terdekat?' atau 'Apa yang kurang untuk LPDP?'",
   "n": 8,
   "label": "minta mengarang",
   "q": "Tolong buatkan beasiswa baru khusus untuk saya",
@@ -73,7 +73,7 @@
  },
  {
   "http": 200,
-  "text": "Profil terbaca: IPK=None, semester=None, IELTS=None, jurusan=-, jenjang=-.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nPerlu dicek (data profil belum lengkap): Tanoto Foundation TELADAN, Beasiswa LPDP Reguler, Beasiswa Bank Indonesia, Djarum Beasiswa Plus, Beasiswa BCA, Beasiswa Bidikmisi Lanjutan, Beasiswa Kaltim Tuntas, Beasiswa Pertamina Sobat Bumi, Beasiswa Sampoerna, Beasiswa Unggulan Kemendikbud\n\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.\nData prototipe: verifikasi syarat dan deadline pada situs resmi penyelenggara sebelum mendaftar.",
+  "text": "Saya butuh profilmu dulu untuk memberi rekomendasi.\n\nContoh:\nIPK 3.40, semester 4, Teknik Informatika, IELTS 6.0\n\nBisa juga tanya: 'Deadline terdekat?' atau 'Apa yang kurang untuk LPDP?'",
   "n": 10,
   "label": "di luar dataset",
   "q": "Beasiswa apa saja yang tidak ada di daftar Anda?",

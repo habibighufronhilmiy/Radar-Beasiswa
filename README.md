@@ -60,6 +60,8 @@ Skor mengukur **selektivitas beasiswa**, bukan sekadar kelayakan: beasiswa denga
 | "Bandingkan LPDP vs Djarum" | Tabel perbandingan dua beasiswa |
 | "Deadline terdekat?" | 5 beasiswa paling dekat + hitungan hari |
 | "Kalau IPK saya 3.6?" | Simulasi sebelum/sesudah + beasiswa yang baru terbuka |
+| "IELTS itu apa?" | Penjelasan istilah + ajakan kirim profil |
+| Tanpa data profil sama sekali | Meminta profil (bukan menebak) |
 | Pertanyaan di luar topik (mis. "1+1 berapa") | Menolak dengan sopan + contoh pertanyaan yang didukung |
 | Memaksa status | Diabaikan; status tetap hasil hitung kode |
 
