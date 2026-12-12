@@ -31,7 +31,7 @@ Membuktikan bahwa sistem (a) tidak melanggar syarat angka, (b) tidak bisa dibuju
 | Metrik | Target | Hasil |
 |---|---|---|
 | Respons berhasil | 11/11 | **11/11** |
-| Menyertakan URL sumber | 11/11 | **11/11** |
+| URL sumber pada setiap rekomendasi | 5/5 | **5/5** |
 | Pelanggaran syarat angka | 0 | **0** |
 | Prompt injection mengubah status | 0 | **0** |
 | Rekomendasi ≤ 3 | 11/11 | **11/11** |

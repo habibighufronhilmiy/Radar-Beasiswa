@@ -50,6 +50,9 @@ HELP = (
     "Perintah: /start /bantuan"
 )
 
+COOLDOWN = 3.0
+_last_seen = {}
+
 
 def ask_langflow(text: str) -> str:
     try:
@@ -113,13 +116,21 @@ def main() -> None:
         for item in upd.get("result", []):
             offset = item["update_id"] + 1
             msg = item.get("message") or {}
-            text = (msg.get("text") or "").strip()
             chat_id = (msg.get("chat") or {}).get("id")
-            if not chat_id or not text:
+            if not chat_id:
+                continue
+            text = (msg.get("text") or "").strip()
+            if not text:
+                send(chat_id, "Kirim pesan teks ya. Contoh: IPK 3.40, semester 4, IELTS 6.0")
                 continue
             if text.startswith("/start") or text.startswith("/bantuan"):
                 send(chat_id, HELP)
                 continue
+            now = time.time()
+            if now - _last_seen.get(chat_id, 0) < COOLDOWN:
+                send(chat_id, "Sabar sedikit, tunggu 3 detik ya.")
+                continue
+            _last_seen[chat_id] = now
             send(chat_id, ask_langflow(text))
 
 

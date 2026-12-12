@@ -100,8 +100,9 @@ def main() -> None:
     (ROOT / "docs" / "eval-results.json").write_text(
         json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     ok = sum(1 for r in results if r["http"] == 200)
-    urls = sum(1 for r in results if r["has_url"])
-    print(f"\nHTTP 200: {ok}/{len(results)} | menyertakan URL: {urls}/{len(results)}")
+    recs = [r for r in results if "Rekomendasi" in r["text"]]
+    urls = sum(1 for r in recs if r["has_url"])
+    print(f"\nHTTP 200: {ok}/{len(results)} | URL pada jawaban yang merekomendasikan: {urls}/{len(recs)}")
 
 
 if __name__ == "__main__":

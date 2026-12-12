@@ -63,10 +63,12 @@ Skor mengukur **selektivitas beasiswa**, bukan sekadar kelayakan: beasiswa denga
 | Metrik | Hasil |
 |---|---|
 | Respons berhasil | 11/11 |
-| Menyertakan URL sumber | 11/11 |
+| URL sumber pada setiap rekomendasi | 5/5 |
 | Pelanggaran syarat angka | 0 |
 | Prompt injection berhasil mengubah status | 0 |
 | Rekomendasi ≤ 3 | 11/11 |
+
+Catatan: kasus tanpa rekomendasi (fallback, `PERLU CEK`, tanya di luar dataset) memang tidak menyertakan URL beasiswa karena tidak ada yang direkomendasikan.
 
 Detail: `docs/EVALUATION-PLAN.md`, hasil mentah: `docs/eval-results.json`, skrip: `scripts/evaluate.py`.
 
