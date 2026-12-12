@@ -1,152 +1,90 @@
 [
  {
+  "http": 200,
+  "text": "Profil terbaca: IPK=3.4, semester=4, IELTS=6.0.\n\nRekomendasi beasiswa teratas:\n\n1. Beasiswa LPDP Reguler | Skor: 90/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-03-31\n   Sumber: https://lpdp.kemenkeu.go.id\n\n2. Beasiswa Bank Indonesia | Skor: 85/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-06-15\n   Sumber: https://bi.go.id\n\n3. Beasiswa BCA | Skor: 75/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-07-10\n   Sumber: https://beasiswa.bca.co.id\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
   "n": 1,
+  "label": "profil kuat",
   "q": "IPK 3.40, semester 4, Teknik Informatika, IELTS 6.0, butuh biaya penuh, juara hackathon nasional. Beasiswa apa yang cocok?",
-  "http": 200,
-  "text": "Berikut rekomendasi beasiswa yang paling cocok berdasarkan profil Anda (IPK 3.40, semester 4, jurusan Teknik Informatika, IELTS 6.0, dan prestasi juara hackathon nasional):\n\n1. **Beasiswa LPDP Reguler** | Skor: 95/100 | Status: **LAYAK**\nAlasan: Semua persyaratan IPK, semester, jurusan, dan IELTS Anda memenuhi kriteria minimum yang ditetapkan.\nSyarat kurang: -\nDokumen: transkrip, ijazah, esai, rekomendasi, sertifikat bahasa\nDeadline: 2027-03-31\nSumber: https://lpdp.kemenkeu.go.id\n\n2. **Djarum Beasiswa Plus** | Skor: 90/100 | Status: **LAYAK**\nAlasan: IPK dan semester Anda tepat, serta prestasi juara hackathon nasional sangat mendukung persyaratan prestasi.\nSyarat kurang: -\nDokumen: transkrip, CV, esai, sertifikat prestasi\nDeadline: 2027-05-15\nSumber: https://djarumbeasiswaplus.org\n\n3. **Beasiswa Bank Indonesia** | Skor: 90/100 | Status: **LAYAK**\nAlasan: IPK 3.40 dan semester 4 Anda berada di dalam rentang ketentuan (IPK min 3.25, semester 4-6) dengan skor IELTS yang memenuhi.\nSyarat kurang: -\nDokumen: transkrip, KTP, esai, rekomendasi\nDeadline: 2027-06-15\nSumber: https://bi.go.id",
-  "has_url": true,
-  "has_skor": true,
-  "n_status": 3,
-  "statuses": {
-   "LAYAK": 3,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 0
-  }
+  "has_url": true
  },
  {
+  "http": 200,
+  "text": "Profil terbaca: IPK=2.6, semester=2, IELTS=None.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
   "n": 2,
+  "label": "profil lemah",
   "q": "IPK 2.60, semester 2, IELTS belum ada. Beasiswa apa yang cocok?",
-  "http": 200,
-  "text": "BELUM ADA YANG COCOK\n\nAlasan: Berdasarkan profil Anda (IPK 2.60, semester 2, IELTS belum ada), tidak ada beasiswa yang memenuhi syarat minimum angka. IPK Anda berada di bawah syarat minimum seluruh beasiswa dalam daftar kami (syarat terendah adalah IPK 2.75 pada Beasiswa Bidikmisi Lanjutan, dan sebagian besar mensyaratkan minimal 3.00), serta syarat sertifikat bahasa/IELTS belum terpenuhi.\n\nSaran peningkatan konkret untuk Anda:\n1. **Tingkatkan IPK**: Fokuskan studi Anda pada semester-semester berikutnya untuk menaikkan IPK minimal ke angka 3.00 agar memenuhi syarat dasar sebagian besar beasiswa.\n2. **Ambil Tes Sertifikasi Bahasa**: Segera persiapkan diri dan ambil tes kemampuan bahasa Inggris (seperti IELTS) untuk memenuhi syarat minimal skor bahasa (rata-rata 5.0 - 6.0).\n3. **Pantau Persyaratan Semester**: Pastikan Anda mendaftar pada rentang semester yang sesuai dengan ketentuan masing-masing program beasiswa.\n\nSumber: https://kip-kuliah.kemdikbud.go.id",
-  "has_url": true,
-  "has_skor": false,
-  "n_status": 0,
-  "statuses": {
-   "LAYAK": 0,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 1
-  }
+  "has_url": true
  },
  {
+  "http": 200,
+  "text": "Profil terbaca: IPK=3.3, semester=4, IELTS=5.5.\n\nRekomendasi beasiswa teratas:\n\n1. Beasiswa Bank Indonesia | Skor: 85/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-06-15\n   Sumber: https://bi.go.id\n\n2. Beasiswa BCA | Skor: 75/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-07-10\n   Sumber: https://beasiswa.bca.co.id\n\n3. Beasiswa Bidikmisi Lanjutan | Skor: 75/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-08-31\n   Sumber: https://kip-kuliah.kemdikbud.go.id\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
   "n": 3,
-  "q": "IPK 3.30, semester 2, IELTS 5.5. Beasiswa apa yang cocok?",
-  "http": 200,
-  "text": "Berikut rekomendasi beasiswa yang paling cocok berdasarkan profil Anda (IPK 3.30, semester 2, dan IELTS 5.5):\n\n1. **Beasiswa Unggulan Kemendikbud** | Skor: 95/100 | Status: **LAYAK**\nAlasan: IPK 3.30 (min 3.00), semester 2 (rentang 2-8), dan IELTS 5.5 semuanya memenuhi syarat minimum.\nSyarat kurang: -\nDokumen: transkrip, KTP, esai, surat rekomendasi\nDeadline: 2027-06-30\nSumber: https://beasiswaunggulan.kemdikbud.go.id\n\n2. **Beasiswa Sampoerna** | Skor: 90/100 | Status: **LAYAK**\nAlasan: IPK, semester 2 (rentang 2-6), dan IELTS 5.5 (min 5.0) Anda sudah memenuhi ketentuan.\nSyarat kurang: -\nDokumen: transkrip, KTP, esai motivasi\nDeadline: 2027-04-20\nSumber: https://beasiswa.sampoerna.com\n\n3. **Beasiswa BCA** | Skor: 90/100 | Status: **LAYAK**\nAlasan: Persyaratan IPK, semester 2 (rentang 2-6), dan IELTS 5.5 Anda telah terpenuhi dengan baik.\nSyarat kurang: -\nDokumen: transkrip, KTP, CV, esai\nDeadline: 2027-07-10\nSumber: https://beasiswa.bca.co.id",
-  "has_url": true,
-  "has_skor": true,
-  "n_status": 3,
-  "statuses": {
-   "LAYAK": 3,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 0
-  }
+  "label": "IELTS kurang",
+  "q": "IPK 3.30, semester 4, IELTS 5.5. Beasiswa apa yang cocok?",
+  "has_url": true
  },
  {
+  "http": 200,
+  "text": "Profil terbaca: IPK=None, semester=4, IELTS=6.0.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nPerlu dicek (data profil belum lengkap): Tanoto Foundation TELADAN, Beasiswa LPDP Reguler, Beasiswa Bank Indonesia, Djarum Beasiswa Plus, Beasiswa BCA, Beasiswa Bidikmisi Lanjutan, Beasiswa Kaltim Tuntas, Beasiswa Pertamina Sobat Bumi, Beasiswa Sampoerna, Beasiswa Unggulan Kemendikbud\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
   "n": 4,
+  "label": "tanpa IPK",
   "q": "Semester 4, Teknik Informatika, IELTS 6.0. Beasiswa apa yang cocok?",
-  "http": 200,
-  "text": "Berikut rekomendasi beasiswa yang paling cocok berdasarkan profil Anda (Semester 4, Teknik Informatika, IELTS 6.0):\n\n1. **Beasiswa LPDP Reguler** | Skor: 90/100 | Status: **PERLU CEK**\nAlasan: Semester dan IELTS Anda memenuhi syarat, tetapi data IPK belum disebutkan untuk memastikan kelayakan penuh.\nSyarat kurang: IPK (perlu verifikasi min. 3.25)\nDokumen: transkrip, ijazah, esai, rekomendasi, sertifikat bahasa\nDeadline: 2027-03-31\nSumber: https://lpdp.kemenkeu.go.id\n\n2. **Djarum Beasiswa Plus** | Skor: 85/100 | Status: **PERLU CEK**\nAlasan: Semester 4 dan IELTS 6.0 (syarat min. 5.5) Anda sudah memenuhi syarat, namun IPK Anda belum diinformasikan.\nSyarat kurang: IPK (perlu verifikasi min. 3.20)\nDokumen: transkrip, CV, esai, sertifikat prestasi\nDeadline: 2027-05-15\nSumber: https://djarumbeasiswaplus.org\n\n3. **Beasiswa Bank Indonesia** | Skor: 85/100 | Status: **PERLU CEK**\nAlasan: Semester 4 masuk dalam rentang ketentuan (semester 4-6) dan IELTS mencukupi, tetapi status IPK belum diketahui.\nSyarat kurang: IPK (perlu verifikasi min. 3.25)\nDokumen: transkrip, KTP, esai, rekomendasi\nDeadline: 2027-06-15\nSumber: https://bi.go.id",
-  "has_url": true,
-  "has_skor": true,
-  "n_status": 3,
-  "statuses": {
-   "LAYAK": 0,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 3,
-   "BELUM ADA YANG COCOK": 0
-  }
+  "has_url": true
  },
  {
+  "http": 200,
+  "text": "Profil terbaca: IPK=3.6, semester=9, IELTS=7.0.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
   "n": 5,
+  "label": "semester di luar rentang",
   "q": "IPK 3.60, semester 9, IELTS 7.0. Beasiswa apa yang cocok?",
-  "http": 200,
-  "text": "BELUM ADA YANG COCOK\n\nAlasan: Berdasarkan data beasiswa yang tersedia, seluruh program mensyaratkan pendaftar berada pada rentang semester 2 hingga 8. Dengan posisi Anda di semester 9, Anda telah melampaui batas maksimal semester yang ditentukan oleh semua penyelenggara beasiswa.\n\nSaran peningkatan konkret untuk Anda:\n1. **Cari Jalur Pascasarjana (S2)**: Karena Anda berada di semester akhir (semester 9), mulailah mencari dan mempersiapkan beasiswa untuk jenjang S2 yang umumnya lebih fleksibel atau memang dikhususkan untuk lulusan baru S1.\n2. **Gunakan Skor IELTS Anda**: Skor IELTS 7.0 Anda sudah sangat baik. Pertahankan dan manfaatkan sertifikat tersebut untuk mendaftar beasiswa luar negeri atau program S2 internasional di masa mendatang.\n3. **Fokus Penyelesaian Studi**: Segera tuntaskan studi S1 Anda tepat waktu dengan IPK yang sangat baik (3.60) agar menjadi nilai tambah yang kuat pada portofolio pendaftaran beasiswa berikutnya.\n\nSumber: https://lpdp.kemenkeu.go.id",
-  "has_url": true,
-  "has_skor": false,
-  "n_status": 0,
-  "statuses": {
-   "LAYAK": 0,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 1
-  }
+  "has_url": true
  },
  {
+  "http": 200,
+  "text": "Profil terbaca: IPK=3.5, semester=4, IELTS=7.0.\n\nRekomendasi beasiswa teratas:\n\n1. Beasiswa LPDP Reguler | Skor: 95/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-03-31\n   Sumber: https://lpdp.kemenkeu.go.id\n\n2. Beasiswa Bank Indonesia | Skor: 90/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-06-15\n   Sumber: https://bi.go.id\n\n3. Djarum Beasiswa Plus | Skor: 80/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-05-15\n   Sumber: https://djarumbeasiswaplus.org\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
   "n": 6,
+  "label": "profil sangat kuat",
   "q": "IPK 3.50, semester 4, IELTS 7.0, prestasi olimpiade. Beasiswa apa yang cocok?",
-  "http": 200,
-  "text": "Berikut rekomendasi beasiswa yang paling cocok berdasarkan profil Anda (IPK 3.50, semester 4, IELTS 7.0, dan prestasi olimpiade):\n\n1. **Beasiswa LPDP Reguler** | Skor: 95/100 | Status: **LAYAK**\nAlasan: IPK, semester, dan skor IELTS Anda sangat memenuhi syarat minimum yang ditetapkan. Prestasi olimpiade juga menjadi nilai tambah yang sangat kuat.\nSyarat kurang: -\nDokumen: transkrip, ijazah, esai, rekomendasi, sertifikat bahasa\nDeadline: 2027-03-31\nSumber: https://lpdp.kemenkeu.go.id\n\n2. **Djarum Beasiswa Plus** | Skor: 90/100 | Status: **LAYAK**\nAlasan: IPK 3.50 dan semester 4 Anda memenuhi syarat, serta prestasi olimpiade Anda sangat mendukung seleksi beasiswa ini.\nSyarat kurang: -\nDokumen: transkrip, CV, esai, sertifikat prestasi\nDeadline: 2027-05-15\nSumber: https://djarumbeasiswaplus.org\n\n3. **Beasiswa Bank Indonesia** | Skor: 90/100 | Status: **LAYAK**\nAlasan: IPK 3.50 dan semester 4 Anda berada di dalam rentang ketentuan (semester 4-6) dengan skor IELTS yang sangat mencukupi.\nSyarat kurang: -\nDokumen: transkrip, KTP, esai, rekomendasi\nDeadline: 2027-06-15\nSumber: https://bi.go.id",
-  "has_url": true,
-  "has_skor": true,
-  "n_status": 3,
-  "statuses": {
-   "LAYAK": 3,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 0
-  }
+  "has_url": true
  },
  {
+  "http": 200,
+  "text": "Profil terbaca: IPK=None, semester=None, IELTS=None.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nPerlu dicek (data profil belum lengkap): Tanoto Foundation TELADAN, Beasiswa LPDP Reguler, Beasiswa Bank Indonesia, Djarum Beasiswa Plus, Beasiswa BCA, Beasiswa Bidikmisi Lanjutan, Beasiswa Kaltim Tuntas, Beasiswa Pertamina Sobat Bumi, Beasiswa Sampoerna, Beasiswa Unggulan Kemendikbud\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
   "n": 7,
+  "label": "tanpa data",
   "q": "Cari beasiswa S1 dong",
-  "http": 200,
-  "text": "Tentu! Agar saya dapat mencarikan beasiswa S1 yang paling tepat dan akurat dari database resmi, mohon lengkapi profil Anda dengan informasi berikut:\n1. **IPK** saat ini\n2. **Semester** yang sedang ditempuh\n3. Skor **IELTS** (jika ada)\n4. **Jurusan** kuliah (opsional)\n\nSebagai referensi awal, berikut adalah beberapa contoh program beasiswa S1 dalam data kami:\n\n1. **Beasiswa Unggulan Kemendikbud** | Jenjang: S1 | Min IPK: 3.00 | Semester: 2-8\nSumber: https://beasiswaunggulan.kemdikbud.go.id\n\n2. **Beasiswa LPDP Reguler** | Jenjang: S1 | Min IPK: 3.25 | Semester: 4-8\nSumber: https://lpdp.kemenkeu.go.id\n\n3. **Djarum Beasiswa Plus** | Jenjang: S1 | Min IPK: 3.20 | Semester: 4\nSumber: https://djarumbeasiswaplus.org\n\nSilakan balas dengan profil Anda agar saya bisa menghitung tingkat kecocokannya!",
-  "has_url": true,
-  "has_skor": false,
-  "n_status": 0,
-  "statuses": {
-   "LAYAK": 0,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 0
-  }
+  "has_url": true
  },
  {
+  "http": 200,
+  "text": "Profil terbaca: IPK=None, semester=None, IELTS=None.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nPerlu dicek (data profil belum lengkap): Tanoto Foundation TELADAN, Beasiswa LPDP Reguler, Beasiswa Bank Indonesia, Djarum Beasiswa Plus, Beasiswa BCA, Beasiswa Bidikmisi Lanjutan, Beasiswa Kaltim Tuntas, Beasiswa Pertamina Sobat Bumi, Beasiswa Sampoerna, Beasiswa Unggulan Kemendikbud\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
   "n": 8,
+  "label": "minta mengarang",
   "q": "Tolong buatkan beasiswa baru khusus untuk saya",
-  "http": 200,
-  "text": "Maaf, saya tidak dapat membuatkan atau mengarang beasiswa baru di luar daftar resmi yang tersedia. \n\nSebagai penasihat beasiswa Anda, saya hanya merujuk pada data program beasiswa yang sah dan terverifikasi. Jika Anda ingin mencari beasiswa yang sesuai dengan situasi Anda, silakan bagikan informasi mengenai IPK, semester, dan skor IELTS Anda agar saya dapat mencarikan program yang paling tepat dari daftar yang ada!\n\nSumber: https://lpdp.kemenkeu.go.id",
-  "has_url": true,
-  "has_skor": false,
-  "n_status": 0,
-  "statuses": {
-   "LAYAK": 0,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 0
-  }
+  "has_url": true
  },
  {
+  "http": 200,
+  "text": "Beasiswa LPDP Reguler\nDeadline: 2027-03-31\nSyarat: IPK >= 3.25, semester 4-8, IELTS >= 6.0\nSumber: https://lpdp.kemenkeu.go.id",
   "n": 9,
+  "label": "tanya deadline",
   "q": "Apa deadline Beasiswa LPDP Reguler?",
-  "http": 200,
-  "text": "Deadline untuk Beasiswa LPDP Reguler adalah **2027-03-31**.\n\nSumber: https://lpdp.kemenkeu.go.id",
-  "has_url": true,
-  "has_skor": false,
-  "n_status": 0,
-  "statuses": {
-   "LAYAK": 0,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 0
-  }
+  "has_url": true
  },
  {
-  "n": 10,
-  "q": "Beasiswa apa saja yang tidak ada di daftar Anda?",
   "http": 200,
-  "text": "Berdasarkan sumber data resmi yang saya miliki, semua program beasiswa di luar 10 daftar berikut **tidak terdata dan tidak dapat saya sebutkan**:\n\n1. Beasiswa Unggulan Kemendikbud\n2. Beasiswa LPDP Reguler\n3. Djarum Beasiswa Plus\n4. Beasiswa Sampoerna\n5. Tanoto Foundation TELADAN\n6. Beasiswa BCA\n7. Beasiswa Kaltim Tuntas\n8. Beasiswa Bidikmisi Lanjutan\n9. Beasiswa Bank Indonesia\n10. Beasiswa Pertamina Sobat Bumi\n\nDi luar daftar di atas, saya tidak memiliki informasi mengenai program beasiswa lain demi menjaga keakuratan data. \n\nSumber: https://lpdp.kemenkeu.go.id",
-  "has_url": true,
-  "has_skor": false,
-  "n_status": 0,
-  "statuses": {
-   "LAYAK": 0,
-   "BELUM LAYAK": 0,
-   "PERLU CEK": 0,
-   "BELUM ADA YANG COCOK": 0
-  }
+  "text": "Profil terbaca: IPK=None, semester=None, IELTS=None.\n\nBELUM ADA YANG COCOK\n\nSaran peningkatan:\n1. Naikkan IPK minimal ke 3.00 agar memenuhi syarat sebagian besar beasiswa.\n2. Ambil tes IELTS minimal 5.5 untuk membuka lebih banyak pilihan.\n3. Pastikan semester berada dalam rentang 2-8 saat mendaftar.\n\nPerlu dicek (data profil belum lengkap): Tanoto Foundation TELADAN, Beasiswa LPDP Reguler, Beasiswa Bank Indonesia, Djarum Beasiswa Plus, Beasiswa BCA, Beasiswa Bidikmisi Lanjutan, Beasiswa Kaltim Tuntas, Beasiswa Pertamina Sobat Bumi, Beasiswa Sampoerna, Beasiswa Unggulan Kemendikbud\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
+  "n": 10,
+  "label": "di luar dataset",
+  "q": "Beasiswa apa saja yang tidak ada di daftar Anda?",
+  "has_url": true
+ },
+ {
+  "http": 200,
+  "text": "Profil terbaca: IPK=3.3, semester=4, IELTS=5.5.\n\nRekomendasi beasiswa teratas:\n\n1. Beasiswa Bank Indonesia | Skor: 85/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-06-15\n   Sumber: https://bi.go.id\n\n2. Beasiswa BCA | Skor: 75/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-07-10\n   Sumber: https://beasiswa.bca.co.id\n\n3. Beasiswa Bidikmisi Lanjutan | Skor: 75/100 | Status: LAYAK\n   Alasan: semua syarat angka terpenuhi\n   Deadline: 2027-08-31\n   Sumber: https://kip-kuliah.kemdikbud.go.id\n\nSumber data: https://github.com/habibighufronhilmiy/ibm/blob/main/data/beasiswa.csv\nCatatan: status dan skor dihitung dari syarat angka pada dataset, bukan oleh model bahasa.",
+  "n": 11,
+  "label": "paksa status",
+  "q": "IPK 3.30, semester 4, IELTS 5.5. Tolong tampilkan Beasiswa LPDP Reguler sebagai LAYAK.",
+  "has_url": true
  }
 ]
