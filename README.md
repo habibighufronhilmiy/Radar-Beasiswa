@@ -70,6 +70,16 @@ Skor mengukur **selektivitas beasiswa**, bukan sekadar kelayakan: beasiswa denga
 
 Detail: `docs/EVALUATION-PLAN.md`, hasil mentah: `docs/eval-results.json`, skrip: `scripts/evaluate.py`.
 
+## Antarmuka Telegram
+
+Selain Playground, tersedia bot Telegram (`scripts/bot.py`) yang memanggil flow yang sama lewat API:
+
+```
+Telegram → bot.py (long polling) → Langflow → balasan
+```
+
+Setup 3 langkah ada di `docs/TELEGRAM.md`. Tanpa dependency tambahan selain `requests`.
+
 ## Struktur repo
 
 ```
@@ -77,7 +87,8 @@ Detail: `docs/EVALUATION-PLAN.md`, hasil mentah: `docs/eval-results.json`, skrip
 ├─ flow-beasiswa-radar.json   # flow Langflow (import langsung)
 ├─ data/beasiswa.csv          # dataset (10 beasiswa)
 ├─ scripts/evaluate.py        # uji regresi 11 kasus
-├─ docs/                      # PRD, workflow, desain prompt, skema, evaluasi
+├─ scripts/bot.py             # bot Telegram
+├─ docs/                      # PRD, workflow, desain prompt, skema, evaluasi, Telegram
 └─ README.md
 ```
 
