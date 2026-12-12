@@ -9,3 +9,6 @@ node_modules/
 
 # berisi backup flow + output run dengan kredensial
 templates/
+
+bot.log
+bot.err
