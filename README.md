@@ -55,7 +55,11 @@ Skor mengukur **selektivitas beasiswa**, bukan sekadar kelayakan: beasiswa denga
 | Profil lengkap | 3 beasiswa LAYAK teratas + alasan + deadline + sumber |
 | Profil kurang (tanpa IPK) | Status `PERLU CEK` + daftar yang perlu dicek |
 | Tidak ada yang layak | `BELUM ADA YANG COCOK` + 3 saran peningkatan |
-| "Deadline Beasiswa X?" | Deadline + syarat + sumber beasiswa tersebut |
+| "Deadline Beasiswa X?" / "Syarat X?" | Detail syarat, dokumen, deadline, sumber |
+| "Apa yang kurang untuk LPDP?" | Daftar gap + selisih angka + dokumen |
+| "Bandingkan LPDP vs Djarum" | Tabel perbandingan dua beasiswa |
+| "Deadline terdekat?" | 5 beasiswa paling dekat + hitungan hari |
+| "Kalau IPK saya 3.6?" | Simulasi sebelum/sesudah + beasiswa yang baru terbuka |
 | Memaksa status | Diabaikan; status tetap hasil hitung kode |
 
 ## Hasil evaluasi (12 Des 2026)

@@ -14,14 +14,23 @@ ChatOutput
 
 ### Eligibility Engine
 
-1. Ekstrak `IPK`, `semester`, `IELTS` dari teks (regex).
-2. Bandingkan dengan syarat setiap beasiswa pada dataset.
+1. Ekstrak `IPK`, `semester`, `IELTS`, jurusan, dan jenjang dari teks (regex).
+2. Bandingkan dengan syarat setiap beasiswa pada dataset (termasuk deadline dan jurusan).
 3. Hitung skor deterministik (rumus di README).
-4. Urutkan, ambil maksimal 3 yang `LAYAK`.
-5. Susun jawaban: nama, skor, status, alasan, deadline, sumber.
-6. Jika tidak ada yang layak → `BELUM ADA YANG COCOK` + 3 saran.
-7. Jika pertanyaan menyebut nama beasiswa + kata "deadline"/"syarat" → jawab detail beasiswa itu.
-8. Jika IPK/semester tidak disebut → status `PERLU CEK`, bukan menebak.
+4. Deteksi intent: pencocokan, gap, perbandingan, kalender deadline, simulasi, detail.
+5. Susun jawaban sesuai intent.
+6. Jika IPK/semester tidak disebut → status `PERLU CEK`, bukan menebak.
+
+### Daftar intent
+
+| Intent | Pemicu |
+|---|---|
+| Pencocokan | default (ada profil) |
+| Gap | "kurang", "gap" + nama beasiswa |
+| Perbandingan | "bandingkan", "vs", "versus" + 2 nama |
+| Kalender | "deadline terdekat", "masih buka" |
+| Simulasi | "kalau IPK/IELTS …" |
+| Detail | nama beasiswa + "syarat"/"dokumen"/"deadline" |
 
 ### Mengapa tanpa LLM di jalur keputusan
 

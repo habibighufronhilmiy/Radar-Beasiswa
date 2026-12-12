@@ -65,7 +65,7 @@
  },
  {
   "http": 200,
-  "text": "Beasiswa LPDP Reguler\nDeadline: 2027-03-31\nSyarat: IPK >= 3.25, semester 4-8, IELTS >= 6.0, jurusan semua\nSumber: https://lpdp.kemenkeu.go.id",
+  "text": "Beasiswa LPDP Reguler\nDeadline: 2027-03-31\nSyarat: IPK >= 3.25, semester 4-8, IELTS >= 6.0, jurusan semua\nDokumen: transkrip, ijazah, esai, rekomendasi, sertifikat bahasa\nSumber: https://lpdp.kemenkeu.go.id",
   "n": 9,
   "label": "tanya deadline",
   "q": "Apa deadline Beasiswa LPDP Reguler?",
