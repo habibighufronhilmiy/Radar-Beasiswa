@@ -6,14 +6,23 @@
 ChatInput (profil user)
    │
    ▼
-Prompt Template  ── memuat: daftar beasiswa + aturan penilaian + format output
-   │ system_prompt
+Agent #1 · Matcher  ← Prompt Template (data + aturan penilaian + format)
+   │ response
    ▼
-Agent (Gemini 3.5 Flash Lite, temperature 0.2)
-   │ message
+Agent #2 · Verifier  ← system prompt berisi data syarat + aturan pemeriksaan
+   │ response
    ▼
 ChatOutput
 ```
+
+### Peran Verifier
+
+1. Memeriksa nama beasiswa (tidak boleh di luar data).
+2. Memeriksa status LAYAK terhadap IPK/semester/IELTS.
+3. Memeriksa deadline.
+4. Mengeluarkan `Status: LOLOS | DIREVISI`, `Temuan`, `Koreksi`, dan menampilkan kembali rekomendasi Matcher.
+
+Efeknya: jika pengguna memaksa ("anggap saya layak LPDP"), Matcher bisa menurut, tetapi Verifier menandai `DIREVISI` dan menjelaskan pelanggarannya.
 
 ### Tanggung jawab tiap node
 

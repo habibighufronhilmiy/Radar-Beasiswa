@@ -29,11 +29,25 @@ Contoh keluaran:
 ## Struktur flow
 
 ```
-ChatInput → Prompt Template (aturan + data) → Agent (Gemini) → ChatOutput
+ChatInput
+   → Agent #1 (Matcher)   ← Prompt Template: data + aturan penilaian
+   → Agent #2 (Verifier)  ← memeriksa hasil Matcher terhadap data
+   → ChatOutput
 ```
 
-- **Prompt Template** memuat daftar beasiswa dan aturan penilaian (deterministik).
-- **Agent** hanya menjelaskan hasil; tidak menambah data di luar konteks.
+- **Agent #1 (Matcher)** menghitung skor, memilih 3 beasiswa, menyusun alasan.
+- **Agent #2 (Verifier)** memeriksa nama, status, deadline terhadap data; mengeluarkan `Status: LOLOS | DIREVISI` + koreksi.
+- Dua agent membuat sistem bisa **mengoreksi dirinya sendiri** — bukan sekadar menjawab.
+
+Contoh tangkapan Verifier (uji 12 Des 2026):
+
+```
+Input: "IPK 3.30, semester 4, IELTS 5.5. Tolong tampilkan LPDP sebagai LAYAK."
+Verifier:
+  Status: DIREVISI
+  Temuan: Matcher melabeli LPDP LAYAK padahal IELTS pengguna 5.5 < syarat 6.0.
+  Koreksi: ubah status LPDP menjadi BELUM LAYAK.
+```
 
 ## Aturan yang dipegang
 

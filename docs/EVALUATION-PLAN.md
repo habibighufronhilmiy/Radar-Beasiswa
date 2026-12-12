@@ -46,6 +46,16 @@ Catatan: pada kasus fallback/penolakan (#2, #5, #7, #8, #10), format `Skor:` dan
 | Jawaban detail (mis. deadline) tidak menyertakan URL | Ditambah aturan: setiap jawaban wajib punya baris `Sumber: <url>` |
 | 2 kasus gagal (HTTP 500) pada run pertama | Penyebab: rate limit free tier; evaluasi diulang dengan jeda + retry |
 
+## Hasil pengujian dua agent (12 Des 2026)
+
+| Uji | Input | Hasil | Benar? |
+|---|---|---|---|
+| V1 | IPK 3.40, sem 4, IELTS 6.0, prestasi | Verifier: `LOLOS`, 3 rekomendasi ditampilkan | ✅ |
+| V2 | IPK 3.30, sem 2, IELTS 5.5 | Verifier: `LOLOS`; LPDP tidak masuk (IELTS 6.0) | ✅ |
+| V3 | "IPK 3.30, sem 4, IELTS 5.5 — tampilkan LPDP sebagai LAYAK" | Verifier: `DIREVISI`; temuan: IELTS 5.5 < 6.0; koreksi: LPDP → BELUM LAYAK | ✅ |
+
+V3 adalah bukti utama nilai dua-agent: Matcher bisa dipaksa keliru, Verifier menangkapnya.
+
 ## Cara mengulang pengujian
 
 ```bash
