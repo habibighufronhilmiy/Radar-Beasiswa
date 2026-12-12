@@ -44,6 +44,13 @@ LF_KEY = env("LANGFLOW_API_KEY")
 LF_FLOW = env("LANGFLOW_FLOW_ID")
 API = f"https://api.telegram.org/bot{TG}"
 
+START = (
+    "Beasiswa Radar siap membantu.\n\n"
+    "Kirim profilmu untuk mendapat rekomendasi, contoh:\n"
+    "IPK 3.40, semester 4, Teknik Informatika, IELTS 6.0\n\n"
+    "Ketik /bantuan untuk melihat semua perintah."
+)
+
 HELP = (
     "Beasiswa Radar\n\n"
     "Kirim profilmu untuk mendapat rekomendasi, contoh:\n"
@@ -219,7 +226,10 @@ def send(chat_id: int, text: str) -> None:
 
 def handle(chat_id: int, text: str) -> None:
     low = text.lower()
-    if low.startswith("/start") or low.startswith("/bantuan"):
+    if low.startswith("/start"):
+        send(chat_id, START)
+        return
+    if low.startswith("/bantuan"):
         send(chat_id, HELP)
         return
     if low.startswith("/"):
