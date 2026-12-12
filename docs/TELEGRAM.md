@@ -34,11 +34,25 @@ Telegram → bot.py (long polling) → Langflow API /api/v1/run/{flow} → balas
 
 Tidak ada dependency selain `requests` (sudah ada di venv Langflow).
 
+## Perintah
+
+| Perintah | Fungsi |
+|---|---|
+| teks biasa | Kirim profil → rekomendasi |
+| `/ingatkan <nama>` | Pengingat otomatis H-7 dan H-1 |
+| `/daftar` | Lihat pengingat aktif |
+| `/batal <nama>` | Hapus pengingat |
+| `/bantuan` | Panduan |
+
+Pengingat disimpan di `reminders.json` (lokal, tidak di-commit). Pemeriksaan dilakukan setiap loop polling (~30 detik), dan setiap pengingat hanya dikirim sekali per tahap.
+
 ## Batasan
 
-- Laptop harus menyala dan skrip berjalan; kalau laptop sleep, bot berhenti.
+- Laptop harus menyala dan skrip berjalan; kalau laptop sleep, bot berhenti dan pengingat tertunda.
+- Pengingat dikirim saat bot aktif; tidak ada catch-up untuk tanggal yang terlewat.
+- Maksimal 5 pengingat aktif per pengguna.
 - Pesan dipotong per 4.000 karakter (batas Telegram 4.096).
-- Tidak ada penyimpanan riwayat; setiap pesan berdiri sendiri.
+- Tidak ada penyimpanan riwayat percakapan.
 - Token bot harus dijaga; kalau bocor, revoke lewat BotFather (`/revoke`).
 
 ## Untuk demo

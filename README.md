@@ -86,6 +86,8 @@ Telegram → bot.py (long polling) → Langflow → balasan
 
 Setup 3 langkah ada di `docs/TELEGRAM.md`. Tanpa dependency tambahan selain `requests`.
 
+Perintah yang tersedia: teks bebas (rekomendasi), `/ingatkan <nama>` (pengingat H-7 & H-1), `/daftar`, `/batal <nama>`, `/bantuan`.
+
 ## Struktur repo
 
 ```

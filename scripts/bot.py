@@ -1,23 +1,25 @@
-"""Bot Telegram untuk Beasiswa Radar (tanpa dependency selain requests).
+"""Bot Telegram Beasiswa Radar.
+
+Fitur: pencocokan profil, tanya detail, gap, perbandingan, kalender, simulasi,
+dan pengingat deadline (/ingatkan).
 
 Jalankan:
     python scripts/bot.py
-
-Butuh di .env:
-    TELEGRAM_BOT_TOKEN=...
-    LANGFLOW_URL=http://127.0.0.1:7860
-    LANGFLOW_API_KEY=...
-    LANGFLOW_FLOW_ID=...
 """
 
+import csv
+import json
 import os
 import time
+from datetime import date, datetime
 from pathlib import Path
 
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-LIMIT = 4000  # Telegram membatasi 4096 karakter per pesan
+LIMIT = 4000
+REMINDERS = ROOT / "reminders.json"
+COOLDOWN = 3.0
 
 
 def env(name: str, default: str = "") -> str:
@@ -46,12 +48,105 @@ HELP = (
     "Beasiswa Radar\n\n"
     "Kirim profilmu, contoh:\n"
     "IPK 3.40, semester 4, Teknik Informatika, IELTS 6.0\n\n"
-    "Atau tanya detail: \"Deadline Beasiswa LPDP?\"\n\n"
-    "Perintah: /start /bantuan"
+    "Perintah lain:\n"
+    "/ingatkan <nama>  - pengingat H-7 dan H-1\n"
+    "/daftar           - lihat pengingat aktif\n"
+    "/batal <nama>     - hapus pengingat\n"
+    "/bantuan          - bantuan ini"
 )
 
-COOLDOWN = 3.0
 _last_seen = {}
+
+
+def load_scholarships() -> dict:
+    path = ROOT / "data" / "beasiswa.csv"
+    result = {}
+    if not path.exists():
+        return result
+    with path.open(encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            result[row["nama"].lower()] = row
+    return result
+
+
+SCHOLARSHIPS = load_scholarships()
+
+
+def resolve(name: str):
+    low = name.strip().lower()
+    if low in SCHOLARSHIPS:
+        return SCHOLARSHIPS[low]
+    for key, row in SCHOLARSHIPS.items():
+        if low and (low in key or key.split()[1:2] and low in " ".join(key.split()[1:])):
+            return row
+    return None
+
+
+def load_reminders() -> dict:
+    if REMINDERS.exists():
+        try:
+            return json.loads(REMINDERS.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+
+def save_reminders(data: dict) -> None:
+    REMINDERS.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def add_reminder(chat_id: int, row: dict) -> str:
+    data = load_reminders()
+    items = data.setdefault(str(chat_id), [])
+    if any(i["nama"] == row["nama"] for i in items):
+        return f"Pengingat untuk {row['nama']} sudah aktif."
+    if len(items) >= 5:
+        return "Maksimal 5 pengingat aktif. Hapus dulu dengan /batal <nama>."
+    items.append({"nama": row["nama"], "deadline": row["deadline"], "sent": []})
+    save_reminders(data)
+    return f"Siap. Saya ingatkan 7 hari dan 1 hari sebelum {row['deadline']}."
+
+
+def remove_reminder(chat_id: int, name: str) -> str:
+    data = load_reminders()
+    items = data.get(str(chat_id), [])
+    keep = [i for i in items if name.lower() not in i["nama"].lower()]
+    if len(keep) == len(items):
+        return "Tidak ada pengingat dengan nama itu."
+    data[str(chat_id)] = keep
+    save_reminders(data)
+    return "Pengingat dihapus."
+
+
+def list_reminders(chat_id: int) -> str:
+    items = load_reminders().get(str(chat_id), [])
+    if not items:
+        return "Belum ada pengingat. Pakai /ingatkan <nama>."
+    lines = ["Pengingat aktif:"]
+    for item in items:
+        sisa = (date.fromisoformat(item["deadline"]) - date.today()).days
+        lines.append(f"- {item['nama']} | {item['deadline']} | {sisa} hari lagi")
+    return "\n".join(lines)
+
+
+def check_due() -> None:
+    data = load_reminders()
+    changed = False
+    for chat_id, items in data.items():
+        for item in items:
+            sisa = (date.fromisoformat(item["deadline"]) - date.today()).days
+            if sisa in (7, 1) and sisa not in item.get("sent", []):
+                row = SCHOLARSHIPS.get(item["nama"].lower(), {})
+                text = (
+                    f"Pengingat: {item['nama']} tutup {sisa} hari lagi ({item['deadline']}).\n"
+                    f"Dokumen: {row.get('dokumen', '-')}\n"
+                    f"Sumber: {row.get('url', '-')}"
+                )
+                send(int(chat_id), text)
+                item.setdefault("sent", []).append(sisa)
+                changed = True
+    if changed:
+        save_reminders(data)
 
 
 def ask_langflow(text: str) -> str:
@@ -97,6 +192,38 @@ def send(chat_id: int, text: str) -> None:
         time.sleep(0.3)
 
 
+def handle(chat_id: int, text: str) -> None:
+    low = text.lower()
+    if low.startswith("/start") or low.startswith("/bantuan"):
+        send(chat_id, HELP)
+        return
+    if low.startswith("/ingatkan"):
+        name = text[len("/ingatkan"):].strip()
+        if not name:
+            send(chat_id, "Contoh: /ingatkan LPDP")
+            return
+        row = resolve(name)
+        if not row:
+            send(chat_id, f"Beasiswa '{name}' tidak ditemukan. Coba nama lain, mis. LPDP atau Djarum.")
+            return
+        send(chat_id, add_reminder(chat_id, row))
+        return
+    if low.startswith("/daftar"):
+        send(chat_id, list_reminders(chat_id))
+        return
+    if low.startswith("/batal"):
+        name = text[len("/batal"):].strip()
+        send(chat_id, remove_reminder(chat_id, name) if name else "Contoh: /batal LPDP")
+        return
+
+    now = time.time()
+    if now - _last_seen.get(chat_id, 0) < COOLDOWN:
+        send(chat_id, "Sabar sedikit, tunggu 3 detik ya.")
+        return
+    _last_seen[chat_id] = now
+    send(chat_id, ask_langflow(text))
+
+
 def main() -> None:
     if not (TG and LF_KEY and LF_FLOW):
         raise SystemExit("TELEGRAM_BOT_TOKEN, LANGFLOW_API_KEY, LANGFLOW_FLOW_ID wajib diisi di .env")
@@ -104,7 +231,7 @@ def main() -> None:
     me = requests.get(f"{API}/getMe", timeout=20).json()
     if not me.get("ok"):
         raise SystemExit(f"Token Telegram tidak valid: {me}")
-    print(f"Bot aktif: @{me['result']['username']}")
+    print(f"Bot aktif: @{me['result']['username']} ({datetime.now():%H:%M:%S})")
 
     offset = 0
     while True:
@@ -123,15 +250,11 @@ def main() -> None:
             if not text:
                 send(chat_id, "Kirim pesan teks ya. Contoh: IPK 3.40, semester 4, IELTS 6.0")
                 continue
-            if text.startswith("/start") or text.startswith("/bantuan"):
-                send(chat_id, HELP)
-                continue
-            now = time.time()
-            if now - _last_seen.get(chat_id, 0) < COOLDOWN:
-                send(chat_id, "Sabar sedikit, tunggu 3 detik ya.")
-                continue
-            _last_seen[chat_id] = now
-            send(chat_id, ask_langflow(text))
+            handle(chat_id, text)
+        try:
+            check_due()
+        except Exception as exc:  # pengingat tidak boleh mematikan bot
+            print(f"reminder error: {exc}")
 
 
 if __name__ == "__main__":

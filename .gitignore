@@ -12,3 +12,5 @@ templates/
 
 bot.log
 bot.err
+
+reminders.json
