@@ -1,7 +1,7 @@
 ﻿"""Bot Telegram Beasiswa Radar.
 
-Fitur: pencocokan profil, tanya detail, gap, perbandingan, kalender, simulasi,
-dan pengingat deadline (/ingatkan).
+Fitur: rekomendasi, detail, gap, perbandingan, kalender, simulasi, pengingat
+deadline, profil tersimpan, dan log error.
 
 Jalankan:
     python scripts/bot.py
@@ -10,6 +10,7 @@ Jalankan:
 import csv
 import json
 import os
+import re
 import time
 from datetime import date, datetime
 from pathlib import Path
@@ -19,6 +20,8 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 LIMIT = 4000
 REMINDERS = ROOT / "reminders.json"
+PROFILES = ROOT / "profiles.json"
+ERROR_LOG = ROOT / "bot-error.log"
 COOLDOWN = 3.0
 
 
@@ -48,46 +51,61 @@ START = (
     "Beasiswa Radar siap membantu.\n\n"
     "Kirim profilmu untuk mendapat rekomendasi, contoh:\n"
     "IPK 3.40, semester 4, Teknik Informatika, IELTS 6.0\n\n"
+    "Atau simpan sekali dengan /profil 3.40 4 6.0\n"
     "Ketik /bantuan untuk melihat semua perintah."
 )
 
 HELP = (
     "Beasiswa Radar\n\n"
-    "Kirim profilmu untuk mendapat rekomendasi, contoh:\n"
-    "IPK 3.40, semester 4, Teknik Informatika, IELTS 6.0\n\n"
     "DAFTAR PERINTAH\n"
-    "/start - mulai bot, tampilkan panduan ini\n"
+    "/start - mulai bot\n"
     "/bantuan - penjelasan semua perintah\n"
-    "/ingatkan <nama> - pengingat otomatis H-7 dan H-1 sebelum deadline\n"
-    "   contoh: /ingatkan LPDP\n"
-    "/daftar - lihat semua pengingat aktif beserta sisa hari\n"
+    "/profil <ipk> <semester> <ielts> - simpan profil (contoh: /profil 3.40 4 6.0)\n"
+    "/profil - lihat profil tersimpan\n"
+    "/ingatkan <nama> - pengingat H-7 dan H-1 (contoh: /ingatkan LPDP)\n"
+    "/daftar - lihat pengingat aktif\n"
     "/batal <nama> - hapus pengingat\n"
-    "   contoh: /batal LPDP\n\n"
-    "Tanpa perintah juga bisa, misalnya:\n"
-    "• \"Apa yang kurang untuk LPDP?\"\n"
-    "• \"Bandingkan LPDP vs Djarum\"\n"
-    "• \"Deadline terdekat?\"\n"
-    "• \"Kalau IPK saya 3.6, gimana?\""
+    "/batal semua - hapus semua pengingat\n\n"
+    "Tanpa perintah juga bisa:\n"
+    "- \"Apa yang kurang untuk LPDP?\"\n"
+    "- \"Bandingkan LPDP vs Djarum\"\n"
+    "- \"Deadline terdekat?\"\n"
+    "- \"Kalau IPK saya 3.6, gimana?\"\n"
+    "- \"IELTS itu apa?\""
 )
 
 COMMANDS = [
-    {"command": "start", "description": "Mulai bot dan tampilkan panduan"},
+    {"command": "start", "description": "Mulai bot"},
     {"command": "bantuan", "description": "Penjelasan semua perintah"},
+    {"command": "profil", "description": "Simpan/lihat profil (contoh: /profil 3.40 4 6.0)"},
     {"command": "ingatkan", "description": "Pengingat H-7 dan H-1 (contoh: /ingatkan LPDP)"},
     {"command": "daftar", "description": "Lihat pengingat aktif"},
     {"command": "batal", "description": "Hapus pengingat (contoh: /batal LPDP)"},
 ]
 
 KNOWN = {c["command"] for c in COMMANDS}
-
-
-def register_commands() -> None:
-    try:
-        requests.post(f"{API}/setMyCommands", json={"commands": COMMANDS}, timeout=20)
-    except requests.RequestException as exc:
-        print(f"setMyCommands gagal: {exc}")
-
 _last_seen = {}
+
+
+def log_error(message: str) -> None:
+    try:
+        with ERROR_LOG.open("a", encoding="utf-8") as fh:
+            fh.write(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {message}\n")
+    except OSError:
+        pass
+
+
+def load_json(path: Path) -> dict:
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+
+def save_json(path: Path, data: dict) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def load_scholarships() -> dict:
@@ -106,67 +124,63 @@ SCHOLARSHIPS = load_scholarships()
 
 def resolve(name: str):
     low = name.strip().lower()
+    if not low:
+        return None
     if low in SCHOLARSHIPS:
         return SCHOLARSHIPS[low]
     for key, row in SCHOLARSHIPS.items():
-        if low and (low in key or key.split()[1:2] and low in " ".join(key.split()[1:])):
+        if low in key:
             return row
     return None
 
 
-def load_reminders() -> dict:
-    if REMINDERS.exists():
-        try:
-            return json.loads(REMINDERS.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            return {}
-    return {}
-
-
-def save_reminders(data: dict) -> None:
-    REMINDERS.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-
-
 def add_reminder(chat_id: int, row: dict) -> str:
-    data = load_reminders()
+    data = load_json(REMINDERS)
     items = data.setdefault(str(chat_id), [])
     if any(i["nama"] == row["nama"] for i in items):
         return f"Pengingat untuk {row['nama']} sudah aktif."
     if len(items) >= 5:
         return "Maksimal 5 pengingat aktif. Hapus dulu dengan /batal <nama>."
     items.append({"nama": row["nama"], "deadline": row["deadline"], "sent": []})
-    save_reminders(data)
+    save_json(REMINDERS, data)
     return f"Siap. Saya ingatkan 7 hari dan 1 hari sebelum {row['deadline']}."
 
 
 def remove_reminder(chat_id: int, name: str) -> str:
-    data = load_reminders()
+    data = load_json(REMINDERS)
+    if name.strip().lower() == "semua":
+        data.pop(str(chat_id), None)
+        save_json(REMINDERS, data)
+        return "Semua pengingat dihapus."
     items = data.get(str(chat_id), [])
     keep = [i for i in items if name.lower() not in i["nama"].lower()]
     if len(keep) == len(items):
         return "Tidak ada pengingat dengan nama itu."
     data[str(chat_id)] = keep
-    save_reminders(data)
+    save_json(REMINDERS, data)
     return "Pengingat dihapus."
 
 
 def list_reminders(chat_id: int) -> str:
-    items = load_reminders().get(str(chat_id), [])
+    items = load_json(REMINDERS).get(str(chat_id), [])
     if not items:
         return "Belum ada pengingat. Pakai /ingatkan <nama>."
     lines = ["Pengingat aktif:"]
     for item in items:
         sisa = (date.fromisoformat(item["deadline"]) - date.today()).days
-        lines.append(f"- {item['nama']} | {item['deadline']} | {sisa} hari lagi")
+        status = "sudah lewat" if sisa < 0 else f"{sisa} hari lagi"
+        lines.append(f"- {item['nama']} | {item['deadline']} | {status}")
     return "\n".join(lines)
 
 
 def check_due() -> None:
-    data = load_reminders()
+    data = load_json(REMINDERS)
     changed = False
-    for chat_id, items in data.items():
+    for chat_id, items in list(data.items()):
         for item in items:
             sisa = (date.fromisoformat(item["deadline"]) - date.today()).days
+            if sisa < 0:
+                continue
             if sisa in (7, 1) and sisa not in item.get("sent", []):
                 row = SCHOLARSHIPS.get(item["nama"].lower(), {})
                 text = (
@@ -178,7 +192,45 @@ def check_due() -> None:
                 item.setdefault("sent", []).append(sisa)
                 changed = True
     if changed:
-        save_reminders(data)
+        save_json(REMINDERS, data)
+
+
+def save_profile(chat_id: int, args: list) -> str:
+    if len(args) != 3:
+        return "Format: /profil <ipk> <semester> <ielts>\nContoh: /profil 3.40 4 6.0"
+    try:
+        ipk = float(args[0].replace(",", "."))
+        sem = int(args[1])
+        ielts = float(args[2].replace(",", "."))
+    except ValueError:
+        return "Angka tidak valid. Contoh: /profil 3.40 4 6.0"
+    if not (0 <= ipk <= 4):
+        return "IPK harus 0-4."
+    if not (1 <= sem <= 14):
+        return "Semester harus 1-14."
+    if not (0 <= ielts <= 9):
+        return "IELTS harus 0-9."
+    data = load_json(PROFILES)
+    data[str(chat_id)] = {"ipk": ipk, "semester": sem, "ielts": ielts}
+    save_json(PROFILES, data)
+    return f"Profil disimpan: IPK {ipk}, semester {sem}, IELTS {ielts}.\nSekarang kamu bisa langsung tanya tanpa mengulang profil."
+
+
+def show_profile(chat_id: int) -> str:
+    p = load_json(PROFILES).get(str(chat_id))
+    if not p:
+        return "Belum ada profil. Simpan dengan /profil 3.40 4 6.0"
+    return f"Profil tersimpan: IPK {p['ipk']}, semester {p['semester']}, IELTS {p['ielts']}.\nUbah dengan /profil <ipk> <semester> <ielts>."
+
+
+def with_profile(chat_id: int, text: str) -> str:
+    p = load_json(PROFILES).get(str(chat_id))
+    if not p:
+        return text
+    has_numbers = re.search(r"\b(ipk|ielts)\b", text, re.I) or re.search(r"\bsemester\b", text, re.I)
+    if has_numbers:
+        return text
+    return f"IPK {p['ipk']}, semester {p['semester']}, IELTS {p['ielts']}. {text}"
 
 
 def ask_langflow(text: str) -> str:
@@ -192,7 +244,8 @@ def ask_langflow(text: str) -> str:
         if r.status_code != 200:
             return "Maaf, layanan sedang sibuk. Coba lagi sebentar."
         return extract_text(r.json()) or "Tidak ada jawaban."
-    except requests.RequestException:
+    except requests.RequestException as exc:
+        log_error(f"langflow: {exc}")
         return "Layanan tidak dapat dihubungi. Coba lagi nanti."
 
 
@@ -237,6 +290,11 @@ def handle(chat_id: int, text: str) -> None:
         if cmd not in KNOWN:
             send(chat_id, "Perintah tidak dikenal. Ketik /bantuan untuk daftar perintah.")
             return
+
+    if low.startswith("/profil"):
+        args = text.split()[1:]
+        send(chat_id, show_profile(chat_id) if not args else save_profile(chat_id, args))
+        return
     if low.startswith("/ingatkan"):
         name = text[len("/ingatkan"):].strip()
         if not name:
@@ -253,7 +311,7 @@ def handle(chat_id: int, text: str) -> None:
         return
     if low.startswith("/batal"):
         name = text[len("/batal"):].strip()
-        send(chat_id, remove_reminder(chat_id, name) if name else "Contoh: /batal LPDP")
+        send(chat_id, remove_reminder(chat_id, name) if name else "Contoh: /batal LPDP atau /batal semua")
         return
 
     now = time.time()
@@ -261,7 +319,14 @@ def handle(chat_id: int, text: str) -> None:
         send(chat_id, "Sabar sedikit, tunggu 3 detik ya.")
         return
     _last_seen[chat_id] = now
-    send(chat_id, ask_langflow(text))
+    send(chat_id, ask_langflow(with_profile(chat_id, text)))
+
+
+def register_commands() -> None:
+    try:
+        requests.post(f"{API}/setMyCommands", json={"commands": COMMANDS}, timeout=20)
+    except requests.RequestException as exc:
+        log_error(f"setMyCommands: {exc}")
 
 
 def main() -> None:
@@ -278,7 +343,8 @@ def main() -> None:
     while True:
         try:
             upd = requests.get(f"{API}/getUpdates", params={"offset": offset, "timeout": 30}, timeout=40).json()
-        except requests.RequestException:
+        except requests.RequestException as exc:
+            log_error(f"getUpdates: {exc}")
             time.sleep(5)
             continue
         for item in upd.get("result", []):
@@ -291,11 +357,15 @@ def main() -> None:
             if not text:
                 send(chat_id, "Kirim pesan teks ya. Contoh: IPK 3.40, semester 4, IELTS 6.0")
                 continue
-            handle(chat_id, text)
+            try:
+                handle(chat_id, text)
+            except Exception as exc:  # satu pesan gagal tidak boleh mematikan bot
+                log_error(f"handle {chat_id}: {exc}")
+                send(chat_id, "Terjadi kesalahan. Coba lagi atau ketik /bantuan.")
         try:
             check_due()
-        except Exception as exc:  # pengingat tidak boleh mematikan bot
-            print(f"reminder error: {exc}")
+        except Exception as exc:
+            log_error(f"check_due: {exc}")
 
 
 if __name__ == "__main__":

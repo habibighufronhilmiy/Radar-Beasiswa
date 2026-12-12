@@ -40,13 +40,21 @@ Menu perintah otomatis muncul saat pengguna mengetik `/` di chat (didaftarkan le
 
 | Perintah | Fungsi |
 |---|---|
-| `/start` | Mulai bot, tampilkan panduan |
-| `/bantuan` | Daftar semua perintah + penjelasannya |
+| `/start` | Mulai bot, sapaan singkat |
+| `/bantuan` | Daftar semua perintah + penjelasan |
+| `/profil <ipk> <semester> <ielts>` | Simpan profil sekali, dipakai otomatis untuk pesan berikutnya |
+| `/profil` | Lihat profil tersimpan |
 | `/ingatkan <nama>` | Pengingat otomatis H-7 dan H-1 |
 | `/daftar` | Lihat pengingat aktif |
-| `/batal <nama>` | Hapus pengingat |
+| `/batal <nama>` atau `/batal semua` | Hapus pengingat |
 
 Perintah tak dikenal dibalas: "Perintah tidak dikenal. Ketik /bantuan untuk daftar perintah."
+
+## Validasi
+
+- IPK harus 0-4, IELTS 0-9, semester 1-14 (dicek di engine, pesan error jelas).
+- Pengingat dilewati bila deadline sudah lewat.
+- Error runtime dicatat ke `bot-error.log` (tidak mematikan bot).
 
 Pengingat disimpan di `reminders.json` (lokal, tidak di-commit). Pemeriksaan dilakukan setiap loop polling (~30 detik), dan setiap pengingat hanya dikirim sekali per tahap.
 

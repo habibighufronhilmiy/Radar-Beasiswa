@@ -14,3 +14,6 @@ bot.log
 bot.err
 
 reminders.json
+
+profiles.json
+bot-error.log
