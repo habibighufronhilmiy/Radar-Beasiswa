@@ -1,0 +1,11 @@
+.env
+*.env
+*.log
+__pycache__/
+.venv/
+venv/
+node_modules/
+.vscode/
+
+# berisi backup flow + output run dengan kredensial
+templates/
