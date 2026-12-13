@@ -45,6 +45,7 @@ TG = env("TELEGRAM_BOT_TOKEN")
 LF_URL = env("LANGFLOW_URL", "http://127.0.0.1:7860").rstrip("/")
 LF_KEY = env("LANGFLOW_API_KEY")
 LF_FLOW = env("LANGFLOW_FLOW_ID")
+LF_DISC = env("LANGFLOW_DISCOVERY_FLOW_ID")
 API = f"https://api.telegram.org/bot{TG}"
 
 START = (
@@ -65,7 +66,8 @@ HELP = (
     "/ingatkan <nama> - pengingat H-7 dan H-1 (contoh: /ingatkan LPDP)\n"
     "/daftar - lihat pengingat aktif\n"
     "/batal <nama> - hapus pengingat\n"
-    "/batal semua - hapus semua pengingat\n\n"
+    "/batal semua - hapus semua pengingat\n"
+    "/cari <kata kunci> - cari beasiswa baru dari web (contoh: /cari beasiswa informatika 2027)\n\n"
     "Tanpa perintah juga bisa:\n"
     "- \"Apa yang kurang untuk LPDP?\"\n"
     "- \"Bandingkan LPDP vs Djarum\"\n"
@@ -81,6 +83,7 @@ COMMANDS = [
     {"command": "ingatkan", "description": "Pengingat H-7 dan H-1 (contoh: /ingatkan LPDP)"},
     {"command": "daftar", "description": "Lihat pengingat aktif"},
     {"command": "batal", "description": "Hapus pengingat (contoh: /batal LPDP)"},
+    {"command": "cari", "description": "Cari beasiswa baru di web (contoh: /cari beasiswa informatika 2027)"},
 ]
 
 KNOWN = {c["command"] for c in COMMANDS}
@@ -233,10 +236,17 @@ def with_profile(chat_id: int, text: str) -> str:
     return f"IPK {p['ipk']}, semester {p['semester']}, IELTS {p['ielts']}. {text}"
 
 
-def ask_langflow(text: str) -> str:
+def ask_discovery(text: str) -> str:
+    if not LF_DISC:
+        return "Fitur pencarian belum aktif (LANGFLOW_DISCOVERY_FLOW_ID kosong)."
+    return ask_langflow(text, flow=LF_DISC)
+
+
+def ask_langflow(text: str, flow: str = "") -> str:
+    flow = flow or LF_FLOW
     try:
         r = requests.post(
-            f"{LF_URL}/api/v1/run/{LF_FLOW}",
+            f"{LF_URL}/api/v1/run/{flow}",
             json={"input_value": text, "input_type": "chat", "output_type": "chat"},
             headers={"x-api-key": LF_KEY},
             timeout=120,
@@ -312,6 +322,14 @@ def handle(chat_id: int, text: str) -> None:
     if low.startswith("/batal"):
         name = text[len("/batal"):].strip()
         send(chat_id, remove_reminder(chat_id, name) if name else "Contoh: /batal LPDP atau /batal semua")
+        return
+    if low.startswith("/cari"):
+        query = text[len("/cari"):].strip()
+        if not query:
+            send(chat_id, "Contoh: /cari beasiswa informatika 2027")
+            return
+        send(chat_id, "Mencari di web... (bisa 10-30 detik)")
+        send(chat_id, ask_discovery(query))
         return
 
     now = time.time()

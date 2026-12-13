@@ -92,7 +92,16 @@ Telegram → bot.py (long polling) → Langflow → balasan
 
 Setup 3 langkah ada di `docs/TELEGRAM.md`. Tanpa dependency tambahan selain `requests`.
 
-Perintah yang tersedia: teks bebas (rekomendasi), `/ingatkan <nama>` (pengingat H-7 & H-1), `/daftar`, `/batal <nama>`, `/bantuan`.
+Perintah yang tersedia: teks bebas (rekomendasi), `/profil`, `/ingatkan <nama>`, `/daftar`, `/batal <nama>`, `/cari <kata kunci>` (cari beasiswa baru di web), `/bantuan`.
+
+## Dua flow
+
+| Flow | Fungsi | Butuh LLM? |
+|---|---|---|
+| `flow-beasiswa-radar.json` | Pencocokan deterministik dari dataset | Tidak |
+| `flow-beasiswa-discovery.json` | Mencari beasiswa baru dari web | Ya (Gemini + Tavily) |
+
+Detail discovery: `docs/DISCOVERY.md`.
 
 ## Struktur repo
 
