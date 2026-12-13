@@ -234,7 +234,7 @@ def with_profile(chat_id: int, text: str) -> str:
     has_numbers = re.search(r"\b(ipk|ielts)\b", text, re.I) or re.search(r"\bsemester\b", text, re.I)
     if has_numbers:
         return text
-    return f"IPK {p['ipk']}, semester {p['semester']}, IELTS {p['ielts']}. {text}"
+    return f"{text}\n[PROFIL_TERSIMPAN: IPK {p['ipk']} SEMESTER {p['semester']} IELTS {p['ielts']}]"
 
 
 def ask_discovery(text: str) -> str:
