@@ -1,6 +1,6 @@
 {
  "name": "Beasiswa Radar (Agent)",
- "description": "Beasiswa Radar (Agent): Agent Gemini mengurai profil, Eligibility Engine menghitung kelayakan. Source & dokumentasi: https://github.com/habibighufronhilmiy/ibm",
+ "description": "Beasiswa Radar (Agent): Agent Gemini mengurai profil, Eligibility Engine menghitung kelayakan. Source & dokumentasi: https://github.com/habibighufronhilmiy/Radar-Beasiswa",
  "icon": null,
  "icon_bg_color": null,
  "gradient": null,
@@ -1712,7 +1712,7 @@
   }
  },
  "is_component": false,
- "updated_at": "2026-12-13T07:10:32+00:00",
+ "updated_at": "2026-12-13T08:56:53+00:00",
  "webhook": false,
  "endpoint_name": null,
  "tags": null,
