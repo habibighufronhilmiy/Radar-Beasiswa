@@ -61,6 +61,9 @@ Skor mengukur **selektivitas beasiswa**, bukan sekadar kelayakan: beasiswa denga
 | "Deadline terdekat?" | 5 beasiswa paling dekat + hitungan hari |
 | "Kalau IPK saya 3.6?" | Simulasi sebelum/sesudah + beasiswa yang baru terbuka |
 | "IELTS itu apa?" | Penjelasan istilah + ajakan kirim profil |
+| "Beasiswa apa saja yang ada?" | Daftar 10 beasiswa + deadline |
+| "Bandingkan LPDP" (nama kurang) | Meminta dua nama beasiswa |
+| Profil sebagian (tanpa IPK/semester) | Menyebut data yang kurang, bukan menebak |
 | Tanpa data profil sama sekali | Meminta profil (bukan menebak) |
 | Pertanyaan di luar topik (mis. "1+1 berapa") | Menolak dengan sopan + contoh pertanyaan yang didukung |
 | Memaksa status | Diabaikan; status tetap hasil hitung kode |
