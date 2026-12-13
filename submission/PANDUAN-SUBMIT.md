@@ -27,11 +27,11 @@ submission/
 | Arsitektur prompt | `3-dokumen/SUBMISSION.md` bagian Arsitektur prompt |
 | Iterasi prompt | bagian Iterasi prompt |
 | Potensi pengembangan | bagian Potensi pengembangan |
-| Link project | `https://github.com/habibighufronhilmiy/ibm` |
+| Link project | `https://github.com/habibighufronhilmiy/Radar-Beasiswa` |
 
 ## Link Capstone Project
 
-Isi dengan tautan repo: `https://github.com/habibighufronhilmiy/ibm`
+Isi dengan tautan repo: `https://github.com/habibighufronhilmiy/Radar-Beasiswa`
 
 Sudah dikonfirmasi ke instruktur bahwa link repo GitHub diperbolehkan, tidak wajib Google Drive. Pastikan repo publik.
 
@@ -54,7 +54,7 @@ Batas unggah 10 MB per file, format PNG atau JPG.
 
 ## Langkah mengisi link
 
-1. Buka repo `https://github.com/habibighufronhilmiy/ibm` di jendela incognito untuk memastikan bisa diakses tanpa login.
+1. Buka repo `https://github.com/habibighufronhilmiy/Radar-Beasiswa` di jendela incognito untuk memastikan bisa diakses tanpa login.
 2. Tempel tautan itu pada kolom Link Capstone Project.
 
 

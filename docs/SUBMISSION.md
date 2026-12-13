@@ -142,7 +142,7 @@ Batas 10 MB per file, format PNG atau JPG.
 ## Link project
 
 ```
-https://github.com/habibighufronhilmiy/ibm
+https://github.com/habibighufronhilmiy/Radar-Beasiswa
 ```
 
 Link repo sudah dikonfirmasi diperbolehkan oleh instruktur, jadi kolom link cukup diisi tautan GitHub. Berkas `flows/beasiswa-radar.json` tetap disediakan bila reviewer ingin mengimpor flow secara langsung.
