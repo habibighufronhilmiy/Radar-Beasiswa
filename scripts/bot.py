@@ -303,7 +303,12 @@ def send(chat_id: int, text: str) -> None:
 def handle(chat_id: int, text: str) -> None:
     low = text.lower()
     if low.startswith("/start"):
-        send(chat_id, START)
+        p = load_json(PROFILES).get(str(chat_id))
+        if p:
+            header = "Profil aktif: IPK %s, semester %s, IELTS %s.\n\n" % (p["ipk"], p["semester"], p["ielts"])
+            send(chat_id, header + START)
+        else:
+            send(chat_id, START)
         return
     if low.startswith("/bantuan"):
         send(chat_id, HELP)
