@@ -1,6 +1,6 @@
 {
  "name": "Beasiswa Radar (Agent)",
- "description": "Agent Gemini mengurai profil, Eligibility Engine menghitung kelayakan beasiswa dan menyusun rekomendasi.",
+ "description": "Beasiswa Radar (Agent): Agent Gemini mengurai profil, Eligibility Engine menghitung kelayakan. Source & dokumentasi: https://github.com/habibighufronhilmiy/ibm",
  "icon": null,
  "icon_bg_color": null,
  "gradient": null,
@@ -303,7 +303,7 @@
     "id": "ChatInput-NoUTO",
     "position": {
      "x": 0,
-     "y": -175.0
+     "y": -175
     },
     "selected": false,
     "type": "genericNode",
@@ -615,7 +615,7 @@
     "id": "ChatOutput-mn93g",
     "position": {
      "x": 1440,
-     "y": 0.0
+     "y": 0
     },
     "selected": false,
     "type": "genericNode",
@@ -629,7 +629,7 @@
     "type": "genericNode",
     "position": {
      "x": 960,
-     "y": 0.0
+     "y": 0
     },
     "selected": false,
     "data": {
@@ -733,13 +733,18 @@
         "trace_as_metadata": true,
         "track_in_telemetry": false,
         "type": "str",
-        "value": "Hello, World!"
+        "value": ""
        }
       },
       "tool_mode": false,
-      "category": "custom_component"
+      "category": "custom_component",
+      "lf_version": "1.13.4"
      },
      "showNode": true
+    },
+    "measured": {
+     "width": 320,
+     "height": 207
     }
    },
    {
@@ -747,7 +752,7 @@
     "type": "genericNode",
     "position": {
      "x": 480,
-     "y": 0.0
+     "y": 0
     },
     "selected": false,
     "data": {
@@ -806,7 +811,7 @@
         "api_editable": false,
         "display_name": "API Key",
         "dynamic": false,
-        "info": "Falls back to GOOGLE_API_KEY environment variable",
+        "info": "Overrides global provider settings. Leave blank to use your pre-configured API Key.",
         "input_types": [],
         "load_from_db": false,
         "name": "api_key",
@@ -992,9 +997,9 @@
         "override_skip": false,
         "placeholder": "",
         "range_spec": {
-         "max": 128000.0,
-         "min": 1.0,
-         "step": 1.0,
+         "max": 128000,
+         "min": 1,
+         "step": 1,
          "step_type": "int"
         },
         "required": false,
@@ -1020,9 +1025,9 @@
         "override_skip": false,
         "placeholder": "",
         "range_spec": {
-         "max": 128000.0,
-         "min": 0.0,
-         "step": 1.0,
+         "max": 128000,
+         "min": 0,
+         "step": 1,
          "step_type": "int"
         },
         "required": false,
@@ -1278,7 +1283,16 @@
         "track_in_telemetry": false,
         "type": "other",
         "value": ""
-       }
+       },
+       "_frontend_node_flow_id": {
+        "value": "27eb6037-517e-4a86-8fc5-79b0b8ce3dfd",
+        "input_types": []
+       },
+       "_frontend_node_folder_id": {
+        "value": "cf953948-d8e6-4dfd-bc8e-4810a5e63fb3",
+        "input_types": []
+       },
+       "is_refresh": true
       },
       "description": "Define the agent's instructions, then enter a task to complete using tools.",
       "icon": "bot",
@@ -1382,10 +1396,15 @@
         ]
        }
       },
-      "tool_mode": false
+      "tool_mode": false,
+      "lf_version": "1.13.4"
      },
      "showNode": true,
      "selected_output": "response"
+    },
+    "measured": {
+     "width": 320,
+     "height": 431
     }
    },
    {
@@ -1393,67 +1412,13 @@
     "type": "genericNode",
     "position": {
      "x": 0,
-     "y": 175.0
+     "y": 175
     },
-    "selected": false,
+    "selected": true,
     "data": {
      "id": "Prompt Template-9mZmN",
      "type": "Prompt Template",
      "node": {
-      "base_classes": [
-       "Message"
-      ],
-      "beta": false,
-      "conditional_paths": [],
-      "custom_fields": {},
-      "description": "Create a prompt template with dynamic variables.",
-      "display_name": "Prompt Template",
-      "documentation": "https://docs.langflow.org/components-prompts",
-      "edited": false,
-      "field_order": [
-       "template",
-       "use_double_brackets",
-       "tool_placeholder"
-      ],
-      "frozen": false,
-      "icon": "prompts",
-      "legacy": false,
-      "metadata": {
-       "code_hash": "e3714ffe5d15",
-       "component_class_name": "PromptComponent",
-       "dependencies": {
-        "dependencies": [
-         {
-          "name": "lfx",
-          "version": null
-         }
-        ],
-        "total_dependencies": 1
-       },
-       "module": "lfx.components.models_and_agents.prompt.PromptComponent"
-      },
-      "minimized": false,
-      "output_types": [],
-      "outputs": [
-       {
-        "allows_loop": false,
-        "cache": true,
-        "display_name": "Prompt",
-        "group_outputs": false,
-        "method": "build_prompt",
-        "name": "prompt",
-        "selected": "Message",
-        "tool_mode": true,
-        "types": [
-         "Message"
-        ],
-        "value": "__UNDEFINED__",
-        "hidden": false,
-        "options": null,
-        "required_inputs": null
-       }
-      ],
-      "pinned": false,
       "template": {
        "_type": "Component",
        "code": {
@@ -1545,10 +1510,80 @@
         "value": false
        }
       },
+      "description": "Create a prompt template with dynamic variables.",
+      "icon": "prompts",
+      "is_input": null,
+      "is_output": null,
+      "is_composition": null,
+      "base_classes": [
+       "Message"
+      ],
+      "name": "",
+      "display_name": "Prompt Template",
+      "priority": null,
+      "documentation": "https://docs.langflow.org/components-prompts",
+      "minimized": false,
+      "custom_fields": {
+       "template": []
+      },
+      "output_types": [],
+      "full_path": null,
+      "pinned": false,
+      "conditional_paths": [],
+      "frozen": false,
+      "outputs": [
+       {
+        "types": [
+         "Message"
+        ],
+        "selected": "Message",
+        "name": "prompt",
+        "hidden": false,
+        "display_name": "Prompt",
+        "method": "build_prompt",
+        "value": "__UNDEFINED__",
+        "cache": true,
+        "required_inputs": null,
+        "allows_loop": false,
+        "loop_types": null,
+        "group_outputs": false,
+        "options": null,
+        "tool_mode": true
+       }
+      ],
+      "field_order": [
+       "template",
+       "use_double_brackets",
+       "tool_placeholder"
+      ],
+      "beta": false,
+      "legacy": false,
+      "replacement": null,
+      "error": null,
+      "edited": false,
+      "metadata": {
+       "code_hash": "e3714ffe5d15",
+       "component_class_name": "PromptComponent",
+       "dependencies": {
+        "dependencies": [
+         {
+          "name": "lfx",
+          "version": null
+         }
+        ],
+        "total_dependencies": 1
+       },
+       "module": "lfx.components.models_and_agents.prompt.PromptComponent"
+      },
       "tool_mode": false,
-      "category": "models_and_agents"
+      "add_tool_output": null,
+      "lf_version": "1.13.4"
      },
      "showNode": true
+    },
+    "measured": {
+     "width": 320,
+     "height": 265
     }
    }
   ],
@@ -1669,10 +1704,15 @@
     "target": "Agent-ZNnC0",
     "targetHandle": "{œfieldNameœ:œsystem_promptœ,œidœ:œAgent-ZNnC0œ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
    }
-  ]
+  ],
+  "viewport": {
+   "x": 63.02396060745323,
+   "y": 218.468466469291,
+   "zoom": 1.1205439835510296
+  }
  },
  "is_component": false,
- "updated_at": "2026-12-13T06:45:01+00:00",
+ "updated_at": "2026-12-13T07:10:32+00:00",
  "webhook": false,
  "endpoint_name": null,
  "tags": null,
@@ -1689,5 +1729,5 @@
  "folder_id": "cf953948-d8e6-4dfd-bc8e-4810a5e63fb3",
  "workspace_id": null,
  "name_key": null,
- "version_token": "aad7ddd0-c752-4488-900a-ead3ab9dfab8"
+ "version_token": "1e2bc91d-98e6-436d-8074-110b8c6b78d6"
 }
