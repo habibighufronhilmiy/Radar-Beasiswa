@@ -145,7 +145,7 @@ Batas 10 MB per file, format PNG atau JPG.
 https://github.com/habibighufronhilmiy/ibm
 ```
 
-Selain itu, unggah `flows/beasiswa-radar.json` ke Google Drive dengan akses "Anyone with the link can view", lalu tempel tautannya pada kolom link jika form meminta berkas JSON.
+Link repo sudah dikonfirmasi diperbolehkan oleh instruktur, jadi kolom link cukup diisi tautan GitHub. Berkas `flows/beasiswa-radar.json` tetap disediakan bila reviewer ingin mengimpor flow secara langsung.
 
 ## Penggantian IBM Bob
 

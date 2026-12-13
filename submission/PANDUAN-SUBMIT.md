@@ -30,13 +30,13 @@ submission/
 | Potensi pengembangan | bagian Potensi pengembangan |
 | Link project | `https://github.com/habibighufronhilmiy/ibm` |
 
-## Berkas JSON untuk Google Drive
+## Link Capstone Project
 
-Unggah `1-flow-json/beasiswa-radar.json`, lalu atur akses menjadi **Anyone with the link can view** dan tempel tautannya pada kolom link.
+Isi dengan tautan repo: `https://github.com/habibighufronhilmiy/ibm`
 
-Dua berkas lain (`beasiswa-groq.json`, `beasiswa-discovery.json`) boleh diunggah ke folder Drive yang sama bila ingin ditunjukkan juga, tetapi yang wajib adalah berkas utama.
+Sudah dikonfirmasi ke instruktur bahwa link repo GitHub diperbolehkan, tidak wajib Google Drive. Pastikan repo publik.
 
-Berkas JSON sudah dibersihkan dari API key. Setelah diimpor, isi ulang key pada node Agent.
+Berkas JSON flow tetap tersedia di `1-flow-json/` bila reviewer ingin mengimpor langsung. Berkas itu sudah dibersihkan dari API key; setelah diimpor, isi ulang key pada node Agent.
 
 ## Screenshot yang perlu diambil
 
@@ -53,18 +53,17 @@ Simpan di `2-screenshot/` dengan nama berikut:
 
 Batas unggah 10 MB per file, format PNG atau JPG.
 
-## Langkah upload ke Google Drive
+## Langkah mengisi link
 
-1. Buka drive.google.com.
-2. New, File upload, pilih `1-flow-json/beasiswa-radar.json`.
-3. Klik kanan berkas, Share, ubah akses menjadi Anyone with the link, role Viewer.
-4. Copy link, tempel di kolom Link Capstone Project.
+1. Buka repo `https://github.com/habibighufronhilmiy/ibm` di jendela incognito untuk memastikan bisa diakses tanpa login.
+2. Tempel tautan itu pada kolom Link Capstone Project.
+3. Opsional: lampirkan tautan berkas flow JSON bila form menyediakan kolom tambahan.
 
 ## Sebelum menekan submit
 
 - [ ] Semua kolom teks terisi
 - [ ] Screenshot sudah diunggah ke form
-- [ ] Tautan Drive dapat dibuka di jendela incognito
+- [ ] Tautan repo dapat dibuka di jendela incognito
 - [ ] Repo publik dan tidak memuat `.env`
 - [ ] Sticky note nama dan kampus ada di canvas Langflow
 - [ ] Konfirmasi penggantian bukti IBM Bob sudah disimpan
