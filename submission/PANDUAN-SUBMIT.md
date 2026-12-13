@@ -6,7 +6,6 @@ Folder ini berisi berkas yang dibutuhkan saat mengisi form capstone.
 
 ```
 submission/
-  1-flow-json/     berkas flow untuk diunggah ke Google Drive
   2-screenshot/    tempat menyimpan screenshot (masih kosong)
   3-dokumen/       dokumen pendukung
   PANDUAN-SUBMIT.md
@@ -36,7 +35,7 @@ Isi dengan tautan repo: `https://github.com/habibighufronhilmiy/ibm`
 
 Sudah dikonfirmasi ke instruktur bahwa link repo GitHub diperbolehkan, tidak wajib Google Drive. Pastikan repo publik.
 
-Berkas JSON flow tetap tersedia di `1-flow-json/` bila reviewer ingin mengimpor langsung. Berkas itu sudah dibersihkan dari API key; setelah diimpor, isi ulang key pada node Agent.
+Berkas flow JSON ada di folder `flows/` bila reviewer ingin mengimpor langsung. Berkas itu sudah dibersihkan dari API key; setelah diimpor, isi ulang key pada node Agent.
 
 ## Screenshot yang perlu diambil
 
@@ -57,7 +56,7 @@ Batas unggah 10 MB per file, format PNG atau JPG.
 
 1. Buka repo `https://github.com/habibighufronhilmiy/ibm` di jendela incognito untuk memastikan bisa diakses tanpa login.
 2. Tempel tautan itu pada kolom Link Capstone Project.
-3. Opsional: lampirkan tautan berkas flow JSON bila form menyediakan kolom tambahan.
+
 
 ## Sebelum menekan submit
 
