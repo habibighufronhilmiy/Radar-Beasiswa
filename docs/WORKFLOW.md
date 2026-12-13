@@ -6,11 +6,21 @@
 ChatInput (profil bebas teks)
    │ Message
    ▼
-Eligibility Engine (Custom Component, Python)
+Agent (Gemini 3.1 Flash Lite)  · pengurai profil, memori 0
+   │ "PROFIL: IPK=…; SEMESTER=…; IELTS=…; JURUSAN=…
+   │  PESAN_ASLI: <pesan pengguna>"
+   ▼
+Eligibility Engine (Python)   · keputusan & skor
    │ Message (jawaban terformat)
    ▼
 ChatOutput
 ```
+
+### Peran Agent
+
+- Menyeragamkan input: "aku ipk 3,4 semester 4" → `IPK=3.4; SEMESTER=4`.
+- Menyalin pesan asli pada baris `PESAN_ASLI:` agar Eligibility Engine tetap bisa mengenali intent (tentang bot, glosarium, di luar topik, nama beasiswa).
+- Dilarang menilai kelayakan atau menambah rekomendasi.
 
 ### Eligibility Engine
 
