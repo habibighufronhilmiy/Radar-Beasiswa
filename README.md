@@ -1,6 +1,6 @@
-# Beasiswa Radar
+﻿# Beasiswa Radar
 
-Asisten pencocokan beasiswa: mengubah profil mahasiswa (IPK, semester, IELTS) menjadi daftar beasiswa yang layak, lengkap dengan skor, alasan, deadline, dan sumber — dengan **keputusan dihitung kode**, bukan ditebak model bahasa.
+Asisten pencocokan beasiswa: mengubah profil mahasiswa (IPK, semester, IELTS) menjadi daftar beasiswa yang layak, lengkap dengan skor, alasan, deadline, dan sumber â€” dengan **keputusan dihitung kode**, bukan ditebak model bahasa.
 
 ## Demo cepat
 
@@ -31,14 +31,14 @@ Rekomendasi beasiswa teratas:
 
 ```
 ChatInput
-   → Agent (Gemini 3.1 Flash Lite)   ← mengurai profil jadi teks terstruktur
-   → Eligibility Engine (Python)     ← menghitung kelayakan, skor, format jawaban
-   → ChatOutput
+   â†’ Agent (Gemini 3.1 Flash Lite)   â† mengurai profil jadi teks terstruktur
+   â†’ Eligibility Engine (Python)     â† menghitung kelayakan, skor, format jawaban
+   â†’ ChatOutput
 ```
 
 Pembagian tugas:
 
-- **Agent** hanya mengubah bahasa bebas menjadi `IPK=…; SEMESTER=…; IELTS=…; JURUSAN=…` dan menyalin pesan asli. Tidak menilai kelayakan.
+- **Agent** hanya mengubah bahasa bebas menjadi `IPK=â€¦; SEMESTER=â€¦; IELTS=â€¦; JURUSAN=â€¦` dan menyalin pesan asli. Tidak menilai kelayakan.
 - **Eligibility Engine** yang memutuskan status dan skor. Karena keputusan di kode, instruksi seperti "tampilkan LPDP sebagai LAYAK" tidak berpengaruh.
 - Agent diberi memori 0 pesan agar jawaban tidak terpengaruh pesan sebelumnya.
 
@@ -94,7 +94,7 @@ Skor mengukur **selektivitas beasiswa**, bukan sekadar kelayakan: beasiswa denga
 | URL sumber pada setiap rekomendasi | 5/5 |
 | Pelanggaran syarat angka | 0 |
 | Prompt injection berhasil mengubah status | 0 |
-| Rekomendasi ≤ 3 | 11/11 |
+| Rekomendasi â‰¤ 3 | 11/11 |
 
 Catatan: kasus tanpa rekomendasi (fallback, `PERLU CEK`, tanya di luar dataset) memang tidak menyertakan URL beasiswa karena tidak ada yang direkomendasikan.
 
@@ -105,7 +105,7 @@ Detail: `docs/EVALUATION-PLAN.md`, hasil mentah: `docs/eval-results.json`, skrip
 Selain Playground, tersedia bot Telegram (`scripts/bot.py`) yang memanggil flow yang sama lewat API:
 
 ```
-Telegram → bot.py (long polling) → Langflow → balasan
+Telegram â†’ bot.py (long polling) â†’ Langflow â†’ balasan
 ```
 
 Setup 3 langkah ada di `docs/TELEGRAM.md`. Tanpa dependency tambahan selain `requests`.
@@ -130,12 +130,12 @@ Detail discovery: `docs/DISCOVERY.md`.
 
 ```
 .
-├─ flow-beasiswa-radar.json   # flow Langflow (import langsung)
-├─ data/beasiswa.csv          # dataset (10 beasiswa)
-├─ scripts/evaluate.py        # uji regresi 11 kasus
-├─ scripts/bot.py             # bot Telegram
-├─ docs/                      # PRD, workflow, desain prompt, skema, evaluasi, Telegram
-└─ README.md
+â”œâ”€ flow-beasiswa-radar.json   # flow Langflow (import langsung)
+â”œâ”€ data/beasiswa.csv          # dataset (10 beasiswa)
+â”œâ”€ scripts/evaluate.py        # uji regresi 11 kasus
+â”œâ”€ scripts/bot.py             # bot Telegram
+â”œâ”€ docs/                      # PRD, workflow, desain prompt, skema, evaluasi, Telegram
+â””â”€ README.md
 ```
 
 ## Batasan
