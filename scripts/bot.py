@@ -231,10 +231,19 @@ def with_profile(chat_id: int, text: str) -> str:
     p = load_json(PROFILES).get(str(chat_id))
     if not p:
         return text
-    has_numbers = re.search(r"\b(ipk|ielts)\b", text, re.I) or re.search(r"\bsemester\b", text, re.I)
-    if has_numbers:
+    if re.search(r"\bkalau\b", text, re.I):
+        parts = [f"IPK {p['ipk']}", f"SEMESTER {p['semester']}", f"IELTS {p['ielts']}"]
+    else:
+        parts = []
+        if not re.search(r"\bipk\b", text, re.I):
+            parts.append(f"IPK {p['ipk']}")
+        if not re.search(r"\bsemester\b", text, re.I):
+            parts.append(f"SEMESTER {p['semester']}")
+        if not re.search(r"\bielts\b", text, re.I):
+            parts.append(f"IELTS {p['ielts']}")
+    if not parts:
         return text
-    return f"{text}\n[PROFIL_TERSIMPAN: IPK {p['ipk']} SEMESTER {p['semester']} IELTS {p['ielts']}]"
+    return f"{text}\n[PROFIL_TERSIMPAN: {' '.join(parts)}]"
 
 
 def ask_discovery(text: str) -> str:
