@@ -1,70 +1,57 @@
-# PRD — Beasiswa Radar
+# PRD
 
-## 1. Latar belakang
+## Latar belakang
 
-Mahasiswa melewatkan peluang beasiswa karena dua hal: tidak tahu beasiswa mana yang relevan dengan profilnya, dan tidak tahu syarat mana yang belum terpenuhi. Mencari manual di puluhan situs memakan waktu dan sering berakhir pada daftar yang tidak sesuai.
+Mahasiswa melewatkan peluang beasiswa karena tidak tahu mana yang relevan dan apa yang masih kurang dari profilnya. Informasi tersebar, syaratnya berlapis, dan akses ke pembimbing terbatas.
 
-## 2. Problem statement
+## Tujuan
 
-Bagaimana membantu mahasiswa mengetahui, dalam satu percakapan, beasiswa mana yang layak mereka lamar, mengapa, dan apa yang masih kurang — tanpa informasi yang dikarang?
-
-## 3. Target user
-
-- Primer: mahasiswa aktif semester 2–8 yang mencari beasiswa.
-- Sekunder: pembimbing akademik / admin beasiswa kampus yang menjawab pertanyaan berulang.
-
-## 4. Tujuan
-
-1. Memberi 3 rekomendasi teratas berdasarkan profil.
+1. Memberi tiga rekomendasi teratas sesuai profil.
 2. Menjelaskan alasan skor dan syarat yang belum terpenuhi.
-3. Menolak menjawab jika data tidak tersedia (anti-halusinasi).
-4. Berjalan tanpa biaya (Gemini free tier, tanpa API berbayar).
+3. Menolak menjawab bila data tidak tersedia.
+4. Berjalan tanpa biaya API berbayar.
 
-## 5. User story
+## Pengguna
 
-- Sebagai mahasiswa, saya ingin mengirim profil singkat dan mendapat daftar beasiswa yang relevan, agar tidak perlu membaca semua persyaratan.
-- Sebagai mahasiswa dengan profil lemah, saya ingin tahu apa yang harus diperbaiki, agar punya rencana konkret.
-- Sebagai pembimbing, saya ingin jawaban yang selalu menyertakan sumber, agar bisa diverifikasi.
+Utama: mahasiswa aktif semester 2 sampai 8. Sekunder: pembimbing akademik dan admin beasiswa kampus.
 
-## 6. Kebutuhan fungsional
+## Kebutuhan fungsional
 
-| ID | Kebutuhan | Prioritas |
+| Kode | Kebutuhan | Prioritas |
 |---|---|---|
-| F1 | Menerima profil bebas teks (IPK, semester, jurusan, IELTS, kebutuhan biaya, prestasi) | Wajib |
-| F2 | Menghitung skor kecocokan 0–100 per beasiswa | Wajib |
-| F3 | Menampilkan maksimal 3 teratas, urut skor | Wajib |
-| F4 | Status LAYAK / BELUM LAYAK / PERLU CEK | Wajib |
-| F5 | Menampilkan syarat yang belum terpenuhi | Wajib |
-| F6 | Menampilkan dokumen yang dibutuhkan + deadline + URL sumber | Wajib |
-| F7 | Fallback "BELUM ADA YANG COCOK" + 3 saran | Wajib |
-| F8 | Mode tanya detail satu beasiswa | Nice to have |
-| F9 | Log percakapan ke Google Sheets | Nice to have |
+| F1 | Menerima profil bebas teks | Wajib |
+| F2 | Menghitung skor dan status | Wajib |
+| F3 | Menampilkan maksimal tiga beasiswa | Wajib |
+| F4 | Menampilkan syarat yang belum terpenuhi | Wajib |
+| F5 | Menampilkan deadline dan tautan resmi | Wajib |
+| F6 | Fallback bila tidak ada yang layak | Wajib |
+| F7 | Gap analysis, perbandingan, kalender, simulasi | Tambahan |
+| F8 | Pencarian beasiswa di luar dataset | Tambahan |
+| F9 | Pengingat deadline lewat bot | Tambahan |
 
-## 7. Kebutuhan non-fungsional
+## Kebutuhan non fungsional
 
-- **Akurasi:** syarat angka tidak boleh dilanggar (IPK < minimum = tidak layak).
-- **Transparansi:** setiap rekomendasi menyertakan URL sumber.
-- **Biaya:** nol (free tier).
-- **Latensi:** < 15 detik per jawaban pada free tier.
-- **Bahasa:** Indonesia, ringkas (maks 300 kata).
+- Keputusan kelayakan tidak boleh bergantung pada model bahasa.
+- Setiap rekomendasi menyertakan sumber.
+- Biaya nol.
+- Jawaban di bawah 15 detik pada kondisi normal.
 
-## 8. Kriteria sukses
+## Kriteria sukses
 
-- 10/10 kasus uji kepatuhan syarat angka benar.
-- 0 kasus nama beasiswa/deadline/URL yang tidak ada di dataset.
-- 100% jawaban menyertakan minimal satu URL sumber.
+- Tidak ada pelanggaran syarat angka pada 11 kasus uji.
+- Tidak ada data beasiswa yang tidak berasal dari dataset.
+- Semua jawaban rekomendasi menyertakan tautan.
 
-## 9. Di luar lingkup
+## Di luar lingkup
 
 - Pendaftaran otomatis ke portal beasiswa.
-- Verifikasi status pendaftaran user.
-- Pencarian real-time dari internet (rencana lanjutan).
+- Verifikasi status pendaftaran pengguna.
 - Aplikasi mobile.
 
-## 10. Risiko
+## Risiko
 
-| Risiko | Dampak | Mitigasi |
-|---|---|---|
-| Dataset cepat kedaluwarsa | Rekomendasi menyesatkan | Tampilkan tanggal data + label "cek sumber" |
-| Model mengarang data | Kepercayaan hilang | Aturan prompt + verifikasi manual pada evaluasi |
-| Rate limit free tier | Demo gagal | Uji berurutan, siapkan video |
+| Risiko | Mitigasi |
+|---|---|
+| Dataset cepat kedaluwarsa | Tampilkan asal data dan tautan resmi |
+| Model mengarang data | Keputusan di kode, discovery hanya melaporkan hasil pencarian |
+| Batas laju penyedia model | Flow cadangan Groq |

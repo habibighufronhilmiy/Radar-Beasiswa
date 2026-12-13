@@ -1,74 +1,53 @@
 # Bot Telegram
 
-## Kenapa Telegram
+## Fungsi
 
-- Gratis, tanpa verifikasi bisnis (beda dengan WhatsApp Cloud API).
-- Tidak butuh URL publik: bot memakai long polling ke API Telegram.
-- Juri bisa mencoba dari HP sendiri saat presentasi.
-
-## Langkah
-
-1. Buka **@BotFather** di Telegram → `/newbot` → ikuti instruksi → salin token.
-2. Isi `.env`:
-   ```
-   TELEGRAM_BOT_TOKEN=123456:ABC...
-   LANGFLOW_URL=http://127.0.0.1:7860
-   LANGFLOW_API_KEY=...
-   LANGFLOW_FLOW_ID=...
-   ```
-3. Pastikan Langflow berjalan.
-4. Jalankan:
-   ```
-   python scripts/bot.py
-   ```
-5. Buka bot-mu (`t.me/<nama_bot>`), kirim `/start`, lalu kirim profil:
-   ```
-   IPK 3.40, semester 4, Teknik Informatika, IELTS 6.0
-   ```
-
-## Cara kerja
-
-```
-Telegram → bot.py (long polling) → Langflow API /api/v1/run/{flow} → balasan
-```
-
-Tidak ada dependency selain `requests` (sudah ada di venv Langflow).
+Bot memanggil flow Langflow lewat API. Berguna untuk penggunaan nyata dan sebagai bukti bahwa sistem bisa dipakai orang lain, bukan hanya di Playground.
 
 ## Perintah
 
-Menu perintah otomatis muncul saat pengguna mengetik `/` di chat (didaftarkan lewat `setMyCommands` saat bot start).
-
 | Perintah | Fungsi |
 |---|---|
-| `/start` | Mulai bot, sapaan singkat |
-| `/bantuan` | Daftar semua perintah + penjelasan |
-| `/profil <ipk> <semester> <ielts>` | Simpan profil sekali, dipakai otomatis untuk pesan berikutnya |
+| teks biasa | Kirim profil atau pertanyaan |
+| `/start` | Sapaan, menampilkan profil aktif bila ada |
+| `/bantuan` | Daftar perintah |
 | `/profil` | Lihat profil tersimpan |
-| `/ingatkan <nama>` | Pengingat otomatis H-7 dan H-1 |
+| `/profil <ipk> <semester> <ielts>` | Simpan profil |
+| `/ingatkan <nama>` | Pengingat H-7 dan H-1 |
 | `/daftar` | Lihat pengingat aktif |
 | `/batal <nama>` atau `/batal semua` | Hapus pengingat |
+| `/cari <kata kunci>` | Cari beasiswa di web |
 
-Perintah tak dikenal dibalas: "Perintah tidak dikenal. Ketik /bantuan untuk daftar perintah."
+Perintah tak dikenal dibalas dengan arahan ke `/bantuan`.
 
-## Validasi
+## Menjalankan
 
-- IPK harus 0-4, IELTS 0-9, semester 1-14 (dicek di engine, pesan error jelas).
-- Pengingat dilewati bila deadline sudah lewat.
-- Error runtime dicatat ke `bot-error.log` (tidak mematikan bot).
+1. Buat bot lewat @BotFather, salin token.
+2. Isi `.env`:
 
-Pengingat disimpan di `reminders.json` (lokal, tidak di-commit). Pemeriksaan dilakukan setiap loop polling (~30 detik), dan setiap pengingat hanya dikirim sekali per tahap.
+```
+TELEGRAM_BOT_TOKEN=...
+LANGFLOW_URL=http://127.0.0.1:7860
+LANGFLOW_API_KEY=...
+LANGFLOW_FLOW_ID=...
+LANGFLOW_FALLBACK_FLOW_ID=...
+LANGFLOW_DISCOVERY_FLOW_ID=...
+```
+
+3. Jalankan `python scripts/bot.py`.
+4. Buka `t.me/<nama_bot>`, kirim `/start`.
+
+## Perilaku
+
+- Profil disimpan di `profiles.json` dan disisipkan ke pesan berikutnya, kecuali pengguna menyebut nilai baru.
+- Pengingat disimpan di `reminders.json`, dikirim pada H-7 dan H-1, dan dilewati bila deadline sudah lewat.
+- Pesan non-teks dibalas arahan singkat.
+- Ada jeda 3 detik per pengguna.
+- Kesalahan dicatat ke `bot-error.log` dan tidak mematikan bot.
 
 ## Batasan
 
-- Laptop harus menyala dan skrip berjalan; kalau laptop sleep, bot berhenti dan pengingat tertunda.
-- Pengingat dikirim saat bot aktif; tidak ada catch-up untuk tanggal yang terlewat.
-- Maksimal 5 pengingat aktif per pengguna.
-- Pesan dipotong per 4.000 karakter (batas Telegram 4.096).
+- Laptop harus menyala; tidak ada catch-up untuk pengingat yang terlewat.
+- Pesan dipotong per 4.000 karakter mengikuti batas Telegram.
 - Tidak ada penyimpanan riwayat percakapan.
-- Token bot harus dijaga; kalau bocor, revoke lewat BotFather (`/revoke`).
-
-## Untuk demo
-
-1. Jalankan bot 10 menit sebelum sesi.
-2. Nonaktifkan sleep laptop.
-3. Siapkan video cadangan kalau jaringan kampus memblokir Telegram.
+- Token bot harus dijaga; bila bocor, revoke lewat BotFather.
