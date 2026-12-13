@@ -44,6 +44,12 @@ Pembagian tugas:
 
 Butuh **Gemini API key** pada node Agent. Tanpa key, flow gagal di langkah pertama.
 
+### Sumber data
+
+Engine membaca `data/beasiswa.csv` saat dijalankan. Jika file tidak ditemukan (mis. flow diimpor di mesin lain), engine memakai 10 beasiswa bawaan. Setiap jawaban menampilkan baris `Sumber dataset: <nama file>` agar jelas mana yang dipakai.
+
+Diuji: menambah baris di CSV langsung mengubah rekomendasi; menghapusnya mengembalikan hasil semula.
+
 ### Evolusi desain (penting untuk presentasi)
 
 | Versi | Cara kerja | Hasil uji |
