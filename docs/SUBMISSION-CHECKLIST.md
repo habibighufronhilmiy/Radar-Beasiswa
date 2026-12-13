@@ -34,7 +34,8 @@ Status per 13 Des 2026.
 | 3 | Sticky note identitas (nama + kampus) di canvas | 2 menit |
 | 4 | Video demo 2–3 menit | 30 menit |
 | 5 | Submit capstone (`bit.ly/capstone-uni`) | 5 menit |
-| 6 | Submit sertifikat 3 course (`bit.ly/sertificate-uni`) | 5 menit |
+
+Sertifikat 3 course: **sudah disubmit** (dikonfirmasi 13 Des 2026).
 
 ## Keamanan sebelum upload
 
