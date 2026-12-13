@@ -116,8 +116,13 @@ Perintah yang tersedia: teks bebas (rekomendasi), `/profil`, `/ingatkan <nama>`,
 
 | Flow | Fungsi | Butuh LLM? |
 |---|---|---|
-| `flow-beasiswa-radar.json` | Pencocokan deterministik dari dataset | Tidak |
+| `flow-beasiswa-radar.json` | Pencocokan deterministik dari dataset | Ya (Gemini, untuk mengurai profil) |
+| `flow-beasiswa-groq.json` | Sama, dengan model cadangan Groq | Ya (Groq) |
 | `flow-beasiswa-discovery.json` | Mencari beasiswa baru dari web | Ya (Gemini + Tavily) |
+
+## Cadangan (fallback)
+
+Jika Gemini menolak permintaan (429/503), bot otomatis memakai flow Groq (`openai/gpt-oss-20b`). Keduanya memakai Eligibility Engine yang sama, jadi status dan skor tidak berubah. Jawaban jalur cadangan diberi penanda `(model cadangan: Groq)`. Detail: `docs/FALLBACK.md`.
 
 Detail discovery: `docs/DISCOVERY.md`.
 

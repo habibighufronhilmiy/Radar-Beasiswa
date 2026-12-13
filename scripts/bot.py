@@ -45,6 +45,7 @@ TG = env("TELEGRAM_BOT_TOKEN")
 LF_URL = env("LANGFLOW_URL", "http://127.0.0.1:7860").rstrip("/")
 LF_KEY = env("LANGFLOW_API_KEY")
 LF_FLOW = env("LANGFLOW_FLOW_ID")
+LF_FALLBACK = env("LANGFLOW_FALLBACK_FLOW_ID")
 LF_DISC = env("LANGFLOW_DISCOVERY_FLOW_ID")
 API = f"https://api.telegram.org/bot{TG}"
 
@@ -244,6 +245,17 @@ def ask_discovery(text: str) -> str:
 
 def ask_langflow(text: str, flow: str = "") -> str:
     flow = flow or LF_FLOW
+    result = call_flow(flow, text)
+    if result:
+        return result
+    if flow == LF_FLOW and LF_FALLBACK:
+        fallback = call_flow(LF_FALLBACK, text)
+        if fallback:
+            return fallback + "\n\n(model cadangan: Groq)"
+    return "Maaf, layanan sedang sibuk atau tidak dapat dihubungi. Coba lagi sebentar."
+
+
+def call_flow(flow: str, text: str):
     try:
         r = requests.post(
             f"{LF_URL}/api/v1/run/{flow}",
@@ -252,11 +264,12 @@ def ask_langflow(text: str, flow: str = "") -> str:
             timeout=120,
         )
         if r.status_code != 200:
-            return "Maaf, layanan sedang sibuk. Coba lagi sebentar."
-        return extract_text(r.json()) or "Tidak ada jawaban."
+            log_error(f"flow {flow} HTTP {r.status_code}")
+            return None
+        return extract_text(r.json()) or None
     except requests.RequestException as exc:
-        log_error(f"langflow: {exc}")
-        return "Layanan tidak dapat dihubungi. Coba lagi nanti."
+        log_error(f"flow {flow}: {exc}")
+        return None
 
 
 def extract_text(payload) -> str:
